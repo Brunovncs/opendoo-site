@@ -1,0 +1,231 @@
+---
+import Base from "../layouts/Base.astro";
+import categories from "../data/actions.json";
+import { langName, langs, path, repoUrl, texts, type Lang } from "../i18n";
+import { latestRelease } from "../lib/release";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = texts[lang];
+const release = await latestRelease();
+const check = "M5 12l5 5L20 7";
+const windows = "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z";
+const agents = [
+  ["ChatGPT", "Codex"],
+  ["Gemini", "Antigravity"],
+  ["Claude", "Claude Code"],
+  ["GitHub Copilot"],
+  ["Cursor"],
+  ["OpenCode"],
+  ["LM Studio"],
+  ["Ollama"],
+  ["OpenRouter"],
+  [t.ai.apiKey],
+];
+const memory = [21, 10, 9, 44];
+const startup = ["Spotify", "Steam", "Discord"];
+const blueScreens = [12, 8, 20, 12, 56, 100];
+const dec = (n: string) => (lang === "en" ? n : n.replace(".", ","));
+---
+
+<Base lang={lang}>
+  <header class="wrap top">
+    <a href={path[lang]} aria-label={t.home}><img src="/logo.png" alt="OpenDoo" width="150" height="40" /></a>
+    <nav aria-label="Main">
+      <a class="navl" href="#actions">{t.nav.actions}</a>
+      <a class="navl" href="#how">{t.nav.how}</a>
+      <a class="navl" href="#privacy">{t.nav.privacy}</a>
+      <a class="navl" href={repoUrl}>GitHub</a>
+      <a class="key sig k-sm" href={release.download}>{t.nav.download}</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <svg class="waves" aria-hidden="true" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke-linecap="round" stroke-width="16">
+          <path d="M1170 -20 C 1200 200, 1300 320, 1480 330" stroke="#2f2f2f"></path>
+          <path d="M1240 -20 C 1270 150, 1350 250, 1480 268" stroke="#2f2f2f"></path>
+          <path d="M1310 -20 C 1340 100, 1400 180, 1480 200" stroke="#ffeaa7"></path>
+          <path d="M-40 640 C 320 690, 760 720, 1480 600" stroke="#ffeaa7"></path>
+          <path d="M-40 700 C 360 750, 820 780, 1480 670" stroke="#2f2f2f"></path>
+        </g>
+      </svg>
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1>{t.hero.title}</h1>
+          <p class="hero-lead">{t.hero.lead}</p>
+          <div class="row">
+            <a class="key sig k-lg" href={release.download}>
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={windows}></path></svg>
+              {t.hero.download}
+            </a>
+            <a class="key sec k-lg" href={repoUrl}>
+              <svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg>
+              {t.hero.code}
+            </a>
+          </div>
+          <p class="hero-meta">{t.hero.meta}</p>
+        </div>
+
+        <div class="hero-demo" aria-hidden="true">
+          <div class="chat">
+            <span class="you">{t.demo.ask}</span>
+            <span class="tool"><svg class="i" width="14" height="14" viewBox="0 0 24 24"><path d={check}></path></svg>{t.demo.tool}</span>
+            <div class="verdict"><span class="dot"></span><div><strong>{t.demo.verdict}</strong><span class="sub">{t.demo.verdictSub}</span></div></div>
+            <div class="card">
+              <div class="card-h"><span class="h3c">{t.demo.memory}</span><span class="sub">{t.demo.of}</span></div>
+              {t.demo.rows.map(([name, value], i) => (
+                <div class="barrow">
+                  <span>{name}</span>
+                  <div class="track"><div class="fill" style={`width:${memory[i]}%;background:${i === 0 ? "#f2c46b" : i === 3 ? "oklch(36% 0 0)" : "oklch(52% 0 0)"}`}></div></div>
+                  <span class="v">{value}</span>
+                </div>
+              ))}
+            </div>
+            <div class="card">
+              <span class="h3c">{t.demo.startup}</span>
+              <div>
+                {startup.map((name) => (
+                  <div class="opt"><span class="box on"><svg class="i" width="12" height="12" viewBox="0 0 24 24" style="stroke-width:3"><path d={check}></path></svg></span><span>{name}</span></div>
+                ))}
+                <div class="opt"><span class="box"></span><span>OneDrive</span><span class="badge">{t.demo.careful}</span></div>
+              </div>
+              <div class="row" style="gap:12px;align-items:center"><span class="key sig k-sm">{t.demo.remove}</span><span class="sub">{t.demo.undo}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="actions" class="wrap block" style="padding-top:40px;gap:28px">
+      <div class="intro">
+        <h2 class="sec-h">{t.actions.title}</h2>
+        <p class="lead">{t.actions.lead}</p>
+      </div>
+      <div class="tabs" role="group" aria-label={t.actions.categories}>
+        {categories.map((c, i) => (
+          <button type="button" class="tab" aria-pressed={i === 0 ? "true" : "false"} aria-controls={`cat-${c.id}`} data-cat={c.id}>
+            {c.name[lang]}<span class="n">{c.actions.length}</span>
+          </button>
+        ))}
+      </div>
+      {categories.map((c, i) => (
+        <ul class="keys" id={`cat-${c.id}`} hidden={i !== 0}>
+          {c.actions.map((a) => <li class="key sec k-md">{a[lang]}</li>)}
+        </ul>
+      ))}
+    </section>
+
+    <section id="how" class="wrap block">
+      <h2 class="sec-h">{t.how.title}</h2>
+      <div class="panels">
+        <article class="panel">
+          <div class="vis" aria-hidden="true">
+            {t.how.tools.map((line, i) =>
+              i < t.how.tools.length - 1 ? (
+                <span class="tool"><svg class="i" width="14" height="14" viewBox="0 0 24 24"><path d={check}></path></svg>{line}</span>
+              ) : (
+                <span class="tool now">{line}</span>
+              ),
+            )}
+          </div>
+          <h3>{t.how.toolsTitle}</h3>
+          <p>{t.how.toolsText}</p>
+        </article>
+        <article class="panel">
+          <div class="vis" aria-hidden="true">
+            <div class="card-h"><span class="h3c">{t.how.chart}</span><span class="sub">2026</span></div>
+            <div class="bars">{blueScreens.map((h) => <div class={h > 50 ? "hot" : undefined} style={`height:${h}%`}></div>)}</div>
+            <div class="months sub">{t.how.months.map((m) => <span>{m}</span>)}</div>
+          </div>
+          <h3>{t.how.chartTitle}</h3>
+          <p>{t.how.chartText}</p>
+        </article>
+        <article class="panel">
+          <div class="vis" aria-hidden="true">
+            <span class="h3c">{t.how.confirm}</span>
+            <span class="sub mono">setup_old.exe · {dec("1.2")} GB<br />video_final (1).mp4 · 840 MB<br />backup-2023.zip · {dec("3.1")} GB</span>
+            <div class="row" style="gap:10px"><span class="key sig k-sm">{t.how.approve}</span><span class="key sec k-sm">{t.how.notNow}</span></div>
+          </div>
+          <h3>{t.how.confirmTitle}</h3>
+          <p>{t.how.confirmText}</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap split">
+      <div>
+        <h2 class="sec-h">{t.ai.title}</h2>
+        <p class="lead">{t.ai.lead}</p>
+        <ul class="pills">
+          {agents.map(([name, via]) => (
+            <li class="pill">{name}{via && <span class="sub">{t.ai.via} {via}</span>}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="usage" aria-hidden="true">
+        <div class="card-h"><span class="h3c">Claude Code</span><span class="sub">{t.ai.plan}</span></div>
+        <div class="meter"><div><span>{t.ai.hours}</span><span class="sub">62% {t.ai.left}</span></div><div class="track"><div class="fill" style="width:38%;background:var(--sig)"></div></div></div>
+        <div class="meter"><div><span>{t.ai.week}</span><span class="sub">36% {t.ai.left}</span></div><div class="track"><div class="fill" style="width:64%;background:var(--sig)"></div></div></div>
+        <p>{t.ai.usage}</p>
+      </div>
+    </section>
+
+    <section id="privacy" class="wrap block">
+      <div class="intro">
+        <h2 class="sec-h">{t.privacy.title}</h2>
+        <p class="lead">{t.privacy.lead}</p>
+      </div>
+      <div class="facts">
+        {t.privacy.facts.map(([title, text]) => (
+          <div class="fact"><h3>{title}</h3><p>{text}</p></div>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="cta">
+        <img src="/logo.png" alt="" width="210" height="56" />
+        <h2 class="sec-h">{t.cta.title}</h2>
+        <a class="key sig k-lg" href={release.download}>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={windows}></path></svg>
+          {t.hero.download}
+        </a>
+        <p>{release.version && `${t.cta.version} ${release.version}. `}{t.cta.note}</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="legal">
+      <span>{t.footer.license}</span>
+      <span>{t.footer.trademarks}</span>
+    </div>
+    <nav aria-label="Footer">
+      <a href={repoUrl}>GitHub</a>
+      <a href={t.footer.newsUrl}>{t.footer.news}</a>
+      <a href={`${repoUrl}/issues/new/choose`}>{t.footer.issue}</a>
+      {langs.map((l) => (
+        <a href={path[l]} hreflang={l === "pt" ? "pt-BR" : l} lang={l === "pt" ? "pt-BR" : l} aria-current={l === lang ? "page" : undefined}>{langName[l]}</a>
+      ))}
+    </nav>
+  </footer>
+</Base>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".tab[data-cat]");
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      for (const other of tabs) {
+        const on = other === tab;
+        other.setAttribute("aria-pressed", String(on));
+        const list = document.getElementById(`cat-${other.dataset.cat}`);
+        if (list) list.hidden = !on;
+      }
+    });
+  }
+</script>

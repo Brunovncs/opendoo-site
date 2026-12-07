@@ -1,0 +1,398 @@
+[
+  {
+    "id": "computador",
+    "name": {
+      "pt": "Computador",
+      "en": "Computer",
+      "es": "Computadora"
+    },
+    "actions": [
+      {
+        "id": "faxina-disco",
+        "pt": "Faxina segura no disco",
+        "en": "Safe disk cleanup",
+        "es": "Limpieza segura del disco"
+      },
+      {
+        "id": "pc-lento-real",
+        "pt": "Por que meu PC está lento?",
+        "en": "Why is my PC slow?",
+        "es": "¿Por qué mi PC está lenta?"
+      },
+      {
+        "id": "telas-azuis",
+        "pt": "Telas azuis e travamentos",
+        "en": "Blue screens and crashes",
+        "es": "Pantallas azules y bloqueos"
+      },
+      {
+        "id": "drivers",
+        "pt": "Conferir os drivers",
+        "en": "Check the drivers",
+        "es": "Revisar los drivers"
+      },
+      {
+        "id": "resolver-erro",
+        "pt": "Apareceu um erro, e agora?",
+        "en": "An error popped up. Now what?",
+        "es": "Apareció un error, ¿y ahora?"
+      },
+      {
+        "id": "tirar-bloatware",
+        "pt": "Tirar programas que vieram com o PC",
+        "en": "Remove programs that came with the PC",
+        "es": "Quitar los programas que vinieron con la PC"
+      },
+      {
+        "id": "pc-para-jogos",
+        "pt": "Deixar o PC melhor para jogos",
+        "en": "Make the PC better for gaming",
+        "es": "Mejorar la PC para juegos"
+      },
+      {
+        "id": "desfazer-mudanca",
+        "pt": "Desfazer uma mudança",
+        "en": "Undo a change",
+        "es": "Deshacer un cambio"
+      },
+      {
+        "id": "analisar-pc",
+        "pt": "Analisar meu PC",
+        "en": "Check my PC",
+        "es": "Analizar mi PC"
+      },
+      {
+        "id": "impressora",
+        "pt": "Consertar a impressora",
+        "en": "Fix the printer",
+        "es": "Arreglar la impresora"
+      },
+      {
+        "id": "o-que-e-programa",
+        "pt": "O que é este programa? Posso desinstalar?",
+        "en": "What is this program? Can I uninstall it?",
+        "es": "¿Qué es este programa? ¿Puedo desinstalarlo?"
+      },
+      {
+        "id": "pc-aguenta-jogo",
+        "pt": "Meu PC aguenta este jogo ou programa?",
+        "en": "Can my PC handle this game or program?",
+        "es": "¿Mi PC aguanta este juego o programa?"
+      },
+      {
+        "id": "backup-formatar",
+        "pt": "Backup antes de formatar",
+        "en": "Back up before formatting",
+        "es": "Copia de seguridad antes de formatear"
+      }
+    ]
+  },
+  {
+    "id": "internet",
+    "name": {
+      "pt": "Internet e rede",
+      "en": "Internet & network",
+      "es": "Internet y red"
+    },
+    "actions": [
+      {
+        "id": "pesquisar-internet",
+        "pt": "Pesquisar na internet",
+        "en": "Search the internet",
+        "es": "Buscar en internet"
+      },
+      {
+        "id": "noticias-assunto",
+        "pt": "Notícias sobre um assunto",
+        "en": "News about a topic",
+        "es": "Noticias sobre un tema"
+      },
+      {
+        "id": "diagnosticar-internet",
+        "pt": "Diagnosticar minha internet",
+        "en": "Diagnose my internet",
+        "es": "Diagnosticar mi internet"
+      },
+      {
+        "id": "wifi-lento",
+        "pt": "Descobrir por que o Wi-Fi está lento",
+        "en": "Find out why the Wi-Fi is slow",
+        "es": "Descubrir por qué el Wi-Fi está lento"
+      },
+      {
+        "id": "operadora-velocidade",
+        "pt": "A operadora entrega o que eu pago?",
+        "en": "Is my provider delivering what I pay for?",
+        "es": "¿Mi compañía de internet me da lo que pago?"
+      }
+    ]
+  },
+  {
+    "id": "arquivos",
+    "name": {
+      "pt": "Arquivos",
+      "en": "Files",
+      "es": "Archivos"
+    },
+    "actions": [
+      {
+        "id": "organizar-downloads",
+        "pt": "Organizar meus Downloads",
+        "en": "Organize my Downloads",
+        "es": "Organizar mis Descargas"
+      },
+      {
+        "id": "achar-arquivo",
+        "pt": "Encontrar um arquivo perdido",
+        "en": "Find a lost file",
+        "es": "Encontrar un archivo perdido"
+      },
+      {
+        "id": "posso-apagar",
+        "pt": "Posso apagar esta pasta?",
+        "en": "Can I delete this folder?",
+        "es": "¿Puedo borrar esta carpeta?"
+      },
+      {
+        "id": "liberar-espaco",
+        "pt": "Liberar espaço nas minhas pastas",
+        "en": "Free up space in my folders",
+        "es": "Liberar espacio en mis carpetas"
+      },
+      {
+        "id": "duplicados",
+        "pt": "Encontrar arquivos duplicados",
+        "en": "Find duplicate files",
+        "es": "Encontrar archivos duplicados"
+      },
+      {
+        "id": "organizar-documentos",
+        "pt": "Organizar meus documentos",
+        "en": "Organize my documents",
+        "es": "Organizar mis documentos"
+      }
+    ]
+  },
+  {
+    "id": "seguranca",
+    "name": {
+      "pt": "Segurança",
+      "en": "Security",
+      "es": "Seguridad"
+    },
+    "actions": [
+      {
+        "id": "checar-noticia",
+        "pt": "Conferir se uma notícia é verdadeira",
+        "en": "Check if a news story is true",
+        "es": "Verificar si una noticia es verdadera"
+      },
+      {
+        "id": "loja-confiavel",
+        "pt": "Esta loja é confiável?",
+        "en": "Can I trust this store?",
+        "es": "¿Esta tienda es confiable?"
+      },
+      {
+        "id": "privacidade-windows",
+        "pt": "Menos rastreamento no Windows",
+        "en": "Less tracking in Windows",
+        "es": "Menos rastreo en Windows"
+      },
+      {
+        "id": "checkup-seguranca",
+        "pt": "Check-up de segurança do PC",
+        "en": "PC security checkup",
+        "es": "Chequeo de seguridad de la PC"
+      },
+      {
+        "id": "golpe",
+        "pt": "Verificar se uma mensagem é golpe",
+        "en": "Check if a message is a scam",
+        "es": "Revisar si un mensaje es una estafa"
+      },
+      {
+        "id": "senha-vazada",
+        "pt": "Ver se minhas senhas vazaram",
+        "en": "See if my passwords leaked",
+        "es": "Ver si mis contraseñas se filtraron"
+      },
+      {
+        "id": "conferir-link",
+        "pt": "Conferir um link antes de clicar",
+        "en": "Check a link before clicking",
+        "es": "Revisar un enlace antes de hacer clic"
+      }
+    ]
+  },
+  {
+    "id": "financas",
+    "name": {
+      "pt": "Finanças",
+      "en": "Money",
+      "es": "Finanzas"
+    },
+    "actions": [
+      {
+        "id": "despesas",
+        "pt": "Organizar minhas despesas",
+        "en": "Organize my expenses",
+        "es": "Organizar mis gastos"
+      },
+      {
+        "id": "boleto-verdadeiro",
+        "pt": "Este boleto é verdadeiro?",
+        "en": "Is this boleto real?",
+        "es": "¿Este boleto es verdadero?"
+      },
+      {
+        "id": "assinaturas",
+        "pt": "Assinaturas que estou pagando",
+        "en": "Subscriptions I'm paying for",
+        "es": "Suscripciones que estoy pagando"
+      }
+    ]
+  },
+  {
+    "id": "trabalho",
+    "name": {
+      "pt": "Trabalho",
+      "en": "Work",
+      "es": "Trabajo"
+    },
+    "actions": [
+      {
+        "id": "resumir-pagina",
+        "pt": "Resumir uma página",
+        "en": "Summarize a page",
+        "es": "Resumir una página"
+      },
+      {
+        "id": "resumir-video",
+        "pt": "Resumir um vídeo do YouTube",
+        "en": "Summarize a YouTube video",
+        "es": "Resumir un video de YouTube"
+      },
+      {
+        "id": "analisar-planilha",
+        "pt": "Analisar uma planilha",
+        "en": "Analyze a spreadsheet",
+        "es": "Analizar una hoja de cálculo"
+      },
+      {
+        "id": "curriculo",
+        "pt": "Melhorar meu currículo",
+        "en": "Improve my résumé",
+        "es": "Mejorar mi currículum"
+      }
+    ]
+  },
+  {
+    "id": "casa",
+    "name": {
+      "pt": "Casa e família",
+      "en": "Home & family",
+      "es": "Casa y familia"
+    },
+    "actions": [
+      {
+        "id": "previsao-tempo",
+        "pt": "Previsão do tempo",
+        "en": "Weather forecast",
+        "es": "Pronóstico del tiempo"
+      },
+      {
+        "id": "o-que-cozinhar",
+        "pt": "O que cozinhar com o que tenho",
+        "en": "What to cook with what I have",
+        "es": "Qué cocinar con lo que tengo"
+      },
+      {
+        "id": "atividade-ar-livre",
+        "pt": "Dá para fazer atividade ao ar livre?",
+        "en": "Good day for an outdoor activity?",
+        "es": "¿Se puede hacer actividad al aire libre?"
+      },
+      {
+        "id": "backup-fotos",
+        "pt": "Fazer backup das minhas fotos",
+        "en": "Back up my photos",
+        "es": "Hacer una copia de seguridad de mis fotos"
+      },
+      {
+        "id": "contas-casa",
+        "pt": "Lembrar das contas da casa",
+        "en": "Remember the household bills",
+        "es": "Recordar las cuentas de la casa"
+      },
+      {
+        "id": "entender-contrato",
+        "pt": "Entender um contrato",
+        "en": "Understand a contract",
+        "es": "Entender un contrato"
+      },
+      {
+        "id": "lembrar-ipva",
+        "pt": "Lembrar de IPVA, CNH e licenciamento",
+        "en": "Remember car tax, license and registration (Brazil)",
+        "es": "Recordar IPVA, licencia de conducir y licenciamiento"
+      },
+      {
+        "id": "alerta-temporal",
+        "pt": "Alerta de temporal",
+        "en": "Storm alert",
+        "es": "Alerta de tormenta"
+      }
+    ]
+  },
+  {
+    "id": "viagem",
+    "name": {
+      "pt": "Viagem",
+      "en": "Travel",
+      "es": "Viajes"
+    },
+    "actions": [
+      {
+        "id": "roteiro-passeio",
+        "pt": "Montar um roteiro de passeio",
+        "en": "Plan a sightseeing itinerary",
+        "es": "Armar un itinerario de paseo"
+      },
+      {
+        "id": "mala-viagem",
+        "pt": "O que levar na mala",
+        "en": "What to pack",
+        "es": "Qué llevar en la maleta"
+      },
+      {
+        "id": "viagem-documentos",
+        "pt": "Preparar documentos para uma viagem",
+        "en": "Get documents ready for a trip",
+        "es": "Preparar los documentos para un viaje"
+      }
+    ]
+  },
+  {
+    "id": "compras",
+    "name": {
+      "pt": "Compras",
+      "en": "Shopping",
+      "es": "Compras"
+    },
+    "actions": [
+      {
+        "id": "vale-a-pena-comprar",
+        "pt": "Vale a pena comprar?",
+        "en": "Is it worth buying?",
+        "es": "¿Vale la pena comprarlo?"
+      },
+      {
+        "id": "comparar-precos",
+        "pt": "Comparar preços",
+        "en": "Compare prices",
+        "es": "Comparar precios"
+      }
+    ]
+  }
+]
