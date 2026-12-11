@@ -1,9 +1,17 @@
-export const langs = ["en", "pt", "es"] as const;
+export const langs = ["en", "pt", "es", "fr", "zh", "ja"] as const;
 export type Lang = (typeof langs)[number];
 
-export const htmlLang: Record<Lang, string> = { en: "en", pt: "pt-BR", es: "es" };
-export const langName: Record<Lang, string> = { en: "English", pt: "Português", es: "Español" };
-export const path: Record<Lang, string> = { en: "/", pt: "/pt/", es: "/es/" };
+export const htmlLang: Record<Lang, string> = { en: "en", pt: "pt-BR", es: "es", fr: "fr", zh: "zh-CN", ja: "ja" };
+export const langName: Record<Lang, string> = {
+  en: "English",
+  pt: "Português",
+  es: "Español",
+  fr: "Français",
+  zh: "简体中文",
+  ja: "日本語",
+};
+export const path: Record<Lang, string> = { en: "/", pt: "/pt/", es: "/es/", fr: "/fr/", zh: "/zh/", ja: "/ja/" };
+export const cjk = (lang: Lang) => lang === "zh" || lang === "ja";
 
 const repo = "https://github.com/Brunovncs/opendoo";
 
@@ -25,6 +33,7 @@ const en = {
     nav: ["Home", "Store", "My actions", "History"],
     settings: "Settings",
     question: "What should we fix?",
+    sep: ". ",
     placeholder: "Tell me what's going on",
     examples: ["My computer is slow", "I got a message asking for a bank transfer", "The internet went down again"],
     quick: "Quick access",
@@ -83,6 +92,7 @@ const en = {
   cta: {
     title: "Your PC won't fix itself.",
     version: "Version",
+    appLang: "",
   },
   footer: {
     license: "Open source, MIT license.",
@@ -113,6 +123,7 @@ const pt: Texts = {
     nav: ["Início", "Loja", "Minhas ações", "Histórico"],
     settings: "Configurações",
     question: "O que vamos resolver?",
+    sep: ". ",
     placeholder: "Conte o que está acontecendo",
     examples: ["Meu computador está lento", "Recebi uma mensagem pedindo PIX", "A internet caiu de novo"],
     quick: "Acesso rápido",
@@ -171,6 +182,7 @@ const pt: Texts = {
   cta: {
     title: "Seu PC não vai se consertar sozinho.",
     version: "Versão",
+    appLang: "",
   },
   footer: {
     license: "Código aberto, licença MIT.",
@@ -199,6 +211,7 @@ const es: Texts = {
     nav: ["Inicio", "Tienda", "Mis acciones", "Historial"],
     settings: "Configuración",
     question: "¿Qué resolvemos?",
+    sep: ". ",
     placeholder: "Cuéntame qué está pasando",
     examples: ["Mi computadora está lenta", "Recibí un mensaje pidiendo una transferencia", "Se cayó el internet otra vez"],
     quick: "Acceso rápido",
@@ -257,6 +270,7 @@ const es: Texts = {
   cta: {
     title: "Tu PC no se va a arreglar sola.",
     version: "Versión",
+    appLang: "",
   },
   footer: {
     license: "Código abierto, licencia MIT.",
@@ -267,5 +281,270 @@ const es: Texts = {
   },
 };
 
-export const texts: Record<Lang, Texts> = { en, pt, es };
+// French typography: no-break space before ":" and inside quotes, narrow no-break space before "?", "!" and "%".
+const fr: Texts = {
+  title: "OpenDoo : votre IA parle trop. Ici, elle travaille.",
+  description:
+    "Application gratuite et open source pour Windows. Fini de copier-coller les réponses d'un chatbot : ici, l'IA que vous payez déjà travaille vraiment sur votre PC, et seulement quand vous le permettez.",
+  home: "OpenDoo, accueil",
+  download: "Télécharger",
+  hero: {
+    title: ["Votre IA parle trop.", "Ici, elle travaille."],
+    lead: "Fini de copier-coller les réponses d'un chatbot. Ici, l'IA travaille vraiment sur votre PC, et seulement quand vous le permettez.",
+    download: "Télécharger pour Windows",
+    github: "Voir le code",
+    news: "Nouveautés de la version",
+    chips: ["Gratuit", "Open source", "Sans compte", "Windows 10 et 11"],
+  },
+  app: {
+    nav: ["Accueil", "Boutique", "Mes actions", "Historique"],
+    settings: "Paramètres",
+    question: "Qu'est-ce qu'on règle ?",
+    sep: ". ",
+    placeholder: "Dites-moi ce qui se passe",
+    examples: ["Mon ordinateur est lent", "J'ai reçu un message qui demande un virement", "Internet a encore lâché"],
+    quick: "Accès rapide",
+    greet: ["Bonsoir", "Bonjour", "Bon après-midi"],
+    allActions: "Toutes vos actions",
+    recommended: "Recommandées pour vous",
+    seeStore: "Voir la boutique",
+    model: "Modèle par défaut",
+    add: "Ajouter",
+    ask: "J'ai reçu ça par SMS : « Votre compte sera bloqué aujourd'hui. Régularisez par virement sur regularise-compte.com »",
+    tool: "J'ouvre le lien sans rien lancer et je regarde quand le site a été créé",
+    verdict: "C'est une arnaque",
+    verdictSub: "Le lien imite une banque et le site a été créé il y a 3 jours.",
+    signsTitle: "Les signes",
+    signs: ["Réclame de l'argent en urgence", "Le lien ne mène au site d'aucune banque", "Domaine enregistré le 04/12/2026"],
+    next: "Vérifier si mes mots de passe ont fuité",
+  },
+  story: {
+    steps: [
+      ["Vous appuyez.", "Chaque touche est un script relu, avec la liste exacte de ce que l'IA peut toucher. Pas d'improvisation."],
+      ["L'IA travaille.", "Elle mesure le PC, le réseau et les fichiers avec de vrais outils. Vous recevez des graphiques, pas des dissertations."],
+      ["Vous validez.", "Rien ne change sans votre oui. Les fichiers supprimés vont à la Corbeille. Les réglages de Windows s'annulent."],
+    ],
+    ask: "Pourquoi mon PC est-il lent ?",
+    tools: ["Lecture du processeur, de la mémoire et des disques", "Liste de ce qui se lance avec Windows", "Vérification des plantages et des écrans bleus"],
+    verdict: "La mémoire est à 87 % et 12 programmes se lancent avec Windows",
+    verdictSub: "Le processeur est à 23 % : ce n'est pas lui.",
+    memory: "Mémoire utilisée en ce moment",
+    rows: [
+      ["Chrome · 34 onglets", "3,4 Go"],
+      ["Teams", "1,6 Go"],
+      ["Windows et le reste", "7,1 Go"],
+    ],
+    startup: "Ne plus lancer avec Windows",
+    careful: "Attention",
+    remove: "Retirer 3 du démarrage",
+    done: "C'est fait. Vous pouvez annuler quand vous voulez.",
+  },
+  actions: {
+    label: "actions prêtes à l'emploi. Et la liste ne fait que grandir.",
+    note: "PC lent, SMS d'arnaque, Wi-Fi poussif, factures louches. Rassemblez vos favorites dans une collection et envoyez-la à ceux qui vous appellent sans arrêt pour dépanner leur ordi.",
+  },
+  ai: {
+    title: "Apportez l'IA que vous payez déjà.",
+    lead: "Connectez-vous avec votre propre compte. OpenDoo ne prend pas un centime et ne se met pas au milieu.",
+    apiKey: "Clé d'API",
+  },
+  privacy: {
+    statement: "Pas de serveur. Pas de compte. Pas de télémétrie. Nous n'avons nulle part où garder vos données, et nous n'en voulons pas.",
+    facts: [
+      ["Clés dans le coffre de Windows", "Dans le Gestionnaire d'identification. Pas dans un .txt sur le Bureau."],
+      ["Votre mot de passe ne va pas à l'IA", "Seuls 5 caractères d'un code tiré de lui partent vers Have I Been Pwned. Le mot de passe reste chez vous."],
+      ["Le journal reste ici", "Ce qui a tourné et pourquoi ça a échoué. Jamais ce que vous avez écrit. Il ne quitte pas votre PC."],
+    ],
+  },
+  cta: {
+    title: "Votre PC ne va pas se réparer tout seul.",
+    version: "Version",
+    appLang: "Application en anglais, espagnol et portugais",
+  },
+  footer: {
+    license: "Open source, licence MIT.",
+    trademarks: "OpenDoo n'est pas affilié à OpenAI, Google, Anthropic, GitHub, Microsoft, Cursor ou OpenRouter.",
+    news: "Nouveautés",
+    newsUrl: `${repo}/blob/main/changelog/en.md`,
+    issue: "Signaler un problème",
+  },
+};
+
+const zh: Texts = {
+  title: "OpenDoo：你的 AI 话太多。在这里，它干活。",
+  description:
+    "免费开源的 Windows 应用。别再复制粘贴聊天机器人的回答了：在这里，你已经付费的 AI 会真正在你的电脑上干活，而且只在你同意之后。",
+  home: "OpenDoo 首页",
+  download: "下载",
+  hero: {
+    title: ["你的 AI 话太多。", "在这里，它干活。"],
+    lead: "别再复制粘贴聊天机器人的回答了。在这里，AI 真正在你的电脑上干活，而且只在你点头之后。",
+    download: "下载 Windows 版",
+    github: "查看代码",
+    news: "新版本",
+    chips: ["免费", "开源", "无需账号", "Windows 10 和 11"],
+  },
+  app: {
+    nav: ["首页", "商店", "我的操作", "历史记录"],
+    settings: "设置",
+    question: "要解决什么问题？",
+    sep: "，",
+    placeholder: "说说发生了什么",
+    examples: ["我的电脑很慢", "我收到一条要我转账的消息", "网又断了"],
+    quick: "快速访问",
+    greet: ["晚上好", "早上好", "下午好"],
+    allActions: "全部操作",
+    recommended: "为你推荐",
+    seeStore: "查看商店",
+    model: "默认模型",
+    add: "添加",
+    ask: "我在微信上收到这个：“您的账户今天将被冻结。请通过 jiedong-zhanghu.com 转账解冻”",
+    tool: "打开链接但不运行任何东西，查看网站的创建时间",
+    verdict: "这是诈骗",
+    verdictSub: "链接冒充银行，网站 3 天前才创建。",
+    signsTitle: "可疑之处",
+    signs: ["催你赶紧转钱", "链接不指向任何银行的官网", "域名注册于 2026 年 12 月 4 日"],
+    next: "看看我的密码是否泄露",
+  },
+  story: {
+    steps: [
+      ["你按下。", "每个按键都是审核过的脚本，明确列出 AI 能碰什么。不靠临场发挥。"],
+      ["AI 干活。", "它用真正的工具检测电脑、网络和文件。给你图表，不是作文。"],
+      ["你批准。", "没有你点头，什么都不会变。删除的文件进回收站。Windows 设置的调整都能撤销。"],
+    ],
+    ask: "我的电脑为什么这么慢？",
+    tools: ["读取处理器、内存和磁盘", "列出开机自启的程序", "检查崩溃和蓝屏"],
+    verdict: "内存占用 87%，有 12 个程序开机自启",
+    verdictSub: "处理器只占用 23%：问题不在它。",
+    memory: "当前内存占用",
+    rows: [
+      ["Chrome · 34 个标签页", "3.4 GB"],
+      ["Teams", "1.6 GB"],
+      ["Windows 和其他", "7.1 GB"],
+    ],
+    startup: "取消开机自启",
+    careful: "注意",
+    remove: "移除 3 个启动项",
+    done: "完成。随时可以撤销。",
+  },
+  actions: {
+    label: "个现成的操作，而且还在不断增加。",
+    note: "电脑卡、诈骗短信、Wi-Fi 慢、可疑账单。把常用的操作收进一个合集，发给总找你修电脑的人。",
+  },
+  ai: {
+    title: "用你已经付费的 AI。",
+    lead: "用你自己的账号登录。OpenDoo 不收一分钱，也不当中间商。",
+    apiKey: "API 密钥",
+  },
+  privacy: {
+    statement: "没有服务器。没有账号。没有遥测。我们没地方存你的数据，也不想要。",
+    facts: [
+      ["密钥存在 Windows 保险库", "存在凭据管理器里。不在桌面上的某个 .txt 里。"],
+      ["你的密码不会发给 AI", "只有从密码算出的代码的 5 个字符会发给 Have I Been Pwned。密码本身留在你这里。"],
+      ["日志留在本地", "运行了什么、为什么失败。从不记录你写的内容。不会离开你的电脑。"],
+    ],
+  },
+  cta: {
+    title: "你的电脑不会自己修好。",
+    version: "版本",
+    appLang: "应用界面为英语、西班牙语和葡萄牙语",
+  },
+  footer: {
+    license: "开源，MIT 许可证。",
+    trademarks: "OpenDoo 与 OpenAI、Google、Anthropic、GitHub、Microsoft、Cursor 及 OpenRouter 均无关联。",
+    news: "更新日志",
+    newsUrl: `${repo}/blob/main/changelog/en.md`,
+    issue: "报告问题",
+  },
+};
+
+const ja: Texts = {
+  title: "OpenDoo：あなたのAIは、しゃべりすぎ。ここでは、ちゃんと働く。",
+  description:
+    "Windows向けの無料オープンソースアプリ。チャットボットの回答をコピペするのはもう終わり。すでに払っているAIが、あなたの許可を得てから、PCで実際に作業します。",
+  home: "OpenDoo ホーム",
+  download: "ダウンロード",
+  hero: {
+    title: ["あなたのAIは、しゃべりすぎ。", "ここでは、ちゃんと働く。"],
+    lead: "チャットボットの回答をコピペするのはもう終わり。ここではAIがあなたのPCで実際に作業します。それも、あなたが許可してから。",
+    download: "Windows版をダウンロード",
+    github: "コードを見る",
+    news: "新バージョン",
+    chips: ["無料", "オープンソース", "アカウント不要", "Windows 10・11"],
+  },
+  app: {
+    nav: ["ホーム", "ストア", "マイアクション", "履歴"],
+    settings: "設定",
+    question: "何を解決しましょう？",
+    sep: "。",
+    placeholder: "どうしたのか教えてください",
+    examples: ["パソコンが遅い", "振り込みを求めるメッセージが届いた", "またネットが切れた"],
+    quick: "クイックアクセス",
+    greet: ["こんばんは", "おはようございます", "こんにちは"],
+    allActions: "すべてのアクション",
+    recommended: "おすすめ",
+    seeStore: "ストアを見る",
+    model: "既定のモデル",
+    add: "追加",
+    ask: "LINEでこれが届きました：「本日あなたのアカウントが停止されます。kouza-kakunin.com から振り込みで手続きしてください」",
+    tool: "何も実行せずにリンクを開き、サイトの作成日を確認しています",
+    verdict: "これは詐欺です",
+    verdictSub: "リンクは銀行を装っていて、サイトは3日前に作られたばかりです。",
+    signsTitle: "怪しい点",
+    signs: ["急いでお金を求めている", "リンク先はどの銀行のサイトでもない", "ドメイン登録日は2026年12月4日"],
+    next: "パスワードが漏れていないか調べる",
+  },
+  story: {
+    steps: [
+      ["あなたが押す。", "どのキーもレビュー済みのスクリプトで、AIが触れていい範囲を正確に決めています。アドリブはなし。"],
+      ["AIが働く。", "本物のツールでPC、ネットワーク、ファイルを測ります。返ってくるのは作文ではなくグラフです。"],
+      ["あなたが承認する。", "あなたの「はい」なしでは何も変わりません。削除したファイルはごみ箱へ。Windowsの設定変更は元に戻せます。"],
+    ],
+    ask: "PCが遅いのはなぜ？",
+    tools: ["プロセッサ、メモリ、ディスクを読み取り中", "Windowsと一緒に起動するものを確認中", "クラッシュとブルースクリーンを確認中"],
+    verdict: "メモリ使用率は87%、Windowsと一緒に起動するプログラムが12個あります",
+    verdictSub: "プロセッサは23%：原因ではありません。",
+    memory: "現在のメモリ使用量",
+    rows: [
+      ["Chrome · タブ34個", "3.4 GB"],
+      ["Teams", "1.6 GB"],
+      ["Windowsとその他", "7.1 GB"],
+    ],
+    startup: "Windowsと一緒に起動しない",
+    careful: "注意",
+    remove: "3つをスタートアップから外す",
+    done: "完了。いつでも元に戻せます。",
+  },
+  actions: {
+    label: "個のアクションがすぐ使えます。今も増え続けています。",
+    note: "重いPC、詐欺メッセージ、つながらないWi-Fi、怪しい請求書。お気に入りをコレクションにまとめて、いつもパソコンのことで電話してくる人に送りましょう。",
+  },
+  ai: {
+    title: "すでに払っているAIを、そのまま。",
+    lead: "自分のアカウントでサインイン。OpenDooは1円も取らず、間にも入りません。",
+    apiKey: "APIキー",
+  },
+  privacy: {
+    statement: "サーバーなし。アカウントなし。テレメトリーなし。あなたのデータを置く場所はありませんし、欲しくもありません。",
+    facts: [
+      ["キーはWindowsの金庫に", "資格情報マネージャーに保存します。デスクトップの.txtではありません。"],
+      ["パスワードはAIに送られません", "パスワードから計算したコードの5文字だけがHave I Been Pwnedに送られます。パスワード自体は手元に残ります。"],
+      ["ログはここに残る", "何が実行され、なぜ失敗したか。あなたが書いた内容は記録しません。PCの外には出ません。"],
+    ],
+  },
+  cta: {
+    title: "PCは勝手には直りません。",
+    version: "バージョン",
+    appLang: "アプリは英語・スペイン語・ポルトガル語",
+  },
+  footer: {
+    license: "オープンソース、MITライセンス。",
+    trademarks: "OpenDooはOpenAI、Google、Anthropic、GitHub、Microsoft、Cursor、OpenRouterとは提携していません。",
+    news: "更新履歴",
+    newsUrl: `${repo}/blob/main/changelog/en.md`,
+    issue: "問題を報告",
+  },
+};
+
+export const texts: Record<Lang, Texts> = { en, pt, es, fr, zh, ja };
 export const repoUrl = repo;

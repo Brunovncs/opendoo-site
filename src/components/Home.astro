@@ -1,7 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import categories from "../data/actions.json";
-import { langName, langs, path, repoUrl, texts, type Lang } from "../i18n";
+import more from "../data/actions-more.json";
+import { cjk, htmlLang, langName, langs, path, repoUrl, texts, type Lang } from "../i18n";
 import { brandLines } from "../lib/icons";
 import { latestRelease } from "../lib/release";
 import Icon from "./Icon.astro";
@@ -17,24 +18,35 @@ const release = await latestRelease();
 const check = "M5 12l5 5L20 7";
 const windows = "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z";
 
-const all = categories.flatMap((c) => c.actions);
+// actions.json is generated from the app's catalog (en, pt, es); the site's other languages live in actions-more.json.
+const extra = (more as Record<string, Record<string, string[]>> as Record<string, Record<string, [string, string]>>)[lang];
+const all = categories.flatMap((c) =>
+  c.actions.map((a) => {
+    const [label, sum] = lang === "en" || lang === "pt" || lang === "es" ? [a[lang], a.sum[lang]] : (extra?.[a.id] ?? [a.en, a.sum.en]);
+    return { id: a.id, icon: a.icon, label, sum };
+  }),
+);
 const byId = new Map(all.map((a) => [a.id, a]));
-const pick = (ids: string[]) =>
-  ids.flatMap((id) => {
-    const a = byId.get(id);
-    return a ? [{ id, label: a[lang], icon: a.icon, sum: a.sum[lang] }] : [];
-  });
+const pick = (ids: string[]) => ids.flatMap((id) => byId.get(id) ?? []);
+const gap = cjk(lang) ? "" : " ";
 const quick = pick(["analisar-pc", "liberar-espaco", "diagnosticar-internet", "golpe", "senha-vazada"]);
 const recommended = pick(["backup-formatar", "faxina-disco", "pc-lento-real"]);
 const navNames = ["house", "store", "layout-bento", "history"];
 const github =
   "M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z";
 const perRow = Math.ceil(all.length / 3);
-const rows = [0, 1, 2].map((r) => all.slice(r * perRow, (r + 1) * perRow).map((a, i) => ({ label: a[lang], sig: (i + r * 2) % 6 === 2 })));
+const rows = [0, 1, 2].map((r) => all.slice(r * perRow, (r + 1) * perRow).map((a, i) => ({ label: a.label, sig: (i + r * 2) % 6 === 2 })));
 
 const agents = ["ChatGPT", "Gemini", "Claude", "GitHub Copilot", "Cursor", "OpenCode", "LM Studio", "Ollama", "OpenRouter", t.ai.apiKey];
 
-const words = t.privacy.statement.split(" ");
+// CJK has no spaces between words, so the statement is split with the browser's word segmenter, punctuation kept with the word before it.
+const words = cjk(lang)
+  ? [...new Intl.Segmenter(htmlLang[lang], { granularity: "word" }).segment(t.privacy.statement)].reduce<string[]>((out, seg) => {
+      if (seg.isWordLike || out.length === 0) out.push(seg.segment);
+      else out[out.length - 1] += seg.segment;
+      return out;
+    }, [])
+  : t.privacy.statement.split(" ");
 const wordRange = (i: number) => `--s:${((i / words.length) * 0.7 + 0.05).toFixed(3)};--e:${((i / words.length) * 0.7 + 0.13).toFixed(3)}`;
 
 const stepRanges = [
@@ -76,7 +88,7 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
             <svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
           </a>
         )}
-        <h1>{t.hero.title.map((line, i) => <span class={i === 0 ? "h-a" : "h-b"}>{line} </span>)}</h1>
+        <h1>{t.hero.title.map((line, i) => <span class={i === 0 ? "h-a" : "h-b"}>{line}{gap}</span>)}</h1>
         <p class="hero-lead">{t.hero.lead}</p>
         <div class="hero-act">
           <a class="key sig k-lg" href={release.download}>
@@ -93,6 +105,7 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
             <li><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={check}></path></svg>{c}</li>
           ))}
         </ul>
+        {t.cta.appLang && <p class="app-lang">{t.cta.appLang}</p>}
       </div>
 
       <div class="showcase" aria-hidden="true">
@@ -133,7 +146,7 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
                     {brandLines.map((d) => <path d={d}></path>)}
                   </svg>
                   <div class="pane pane-home">
-                    <h3><span data-greet={JSON.stringify(t.app.greet)}>{t.app.greet[2]}</span>. {t.app.question}</h3>
+                    <h3><span data-greet={JSON.stringify(t.app.greet)}>{t.app.greet[2]}</span>{t.app.sep}{t.app.question}</h3>
                     <div class="composer"><span>{t.app.placeholder}</span><span class="send"><Icon name="arrow-up" size={16} /></span></div>
                     <div class="below">
                       <span class="model"><span class="tile t20"><img src="/agents/openai.svg" alt="" width="12" height="12" /></span>{t.app.model}</span>
@@ -276,7 +289,7 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
       <div class="stage stage-privacy">
         <div class="wrap">
           <p class="statement">
-            {words.map((w, i) => <span class="word" style={wordRange(i)}>{w} </span>)}
+            {words.map((w, i) => <span class="word" style={wordRange(i)}>{w}{gap}</span>)}
           </p>
           <div class="facts">
             {t.privacy.facts.map(([title, text], i) => (
@@ -301,7 +314,7 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
             {t.hero.github}
           </a>
         </div>
-        {release.version && <p class="cta-note">{t.cta.version} {release.version} · {t.hero.chips[3]}</p>}
+        {release.version && <p class="cta-note">{[`${t.cta.version} ${release.version}`, t.hero.chips[3], t.cta.appLang].filter(Boolean).join(" · ")}</p>}
       </div>
     </section>
   </main>
@@ -316,7 +329,7 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
       <a href={t.footer.newsUrl} target="_blank" rel="noopener noreferrer">{t.footer.news}</a>
       <a href={`${repoUrl}/issues/new/choose`} target="_blank" rel="noopener noreferrer">{t.footer.issue}</a>
       {langs.map((l) => (
-        <a href={path[l]} hreflang={l === "pt" ? "pt-BR" : l} lang={l === "pt" ? "pt-BR" : l} aria-current={l === lang ? "page" : undefined}>{langName[l]}</a>
+        <a href={path[l]} hreflang={htmlLang[l]} lang={htmlLang[l]} aria-current={l === lang ? "page" : undefined}>{langName[l]}</a>
       ))}
     </nav>
   </footer>
