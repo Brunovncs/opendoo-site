@@ -10,7 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = texts[lang];
-const site = Astro.site ?? new URL("https://opendoo-site.vercel.app");
+const site = Astro.site ?? new URL("https://opendoo.brunoviniciusrp.workers.dev");
 const canonical = new URL(path[lang], site).href;
 const og = new URL("/og.png", site).href;
 ---

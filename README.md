@@ -1,13 +1,14 @@
 # opendoo-site
 
 The website for [OpenDoo](https://github.com/Brunovncs/opendoo). Static [Astro](https://astro.build) pages in English
-(`/`), Portuguese (`/pt/`) and Spanish (`/es/`), deployed on Vercel.
+(`/`), Portuguese (`/pt/`) and Spanish (`/es/`), deployed on Cloudflare Workers.
 
 ```powershell
 npm install
 npm run dev      # http://localhost:4321
 npm run check    # types
 npm run build    # dist/
+npm run deploy   # build and publish (Wrangler, needs `wrangler login`)
 ```
 
 - The texts live in `src/i18n.ts`, one block per language.

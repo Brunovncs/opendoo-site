@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://opendoo-site.vercel.app",
+  site: "https://opendoo.brunoviniciusrp.workers.dev",
   integrations: [
     sitemap({
       i18n: {
