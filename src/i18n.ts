@@ -20,6 +20,7 @@ const en = {
   description:
     "Free, open source Windows app. Stop copying and pasting chatbot answers: here the AI you already pay for actually works on your PC, and only after you say so.",
   home: "OpenDoo, home",
+  language: "Language",
   download: "Download",
   hero: {
     title: ["Your AI talks too much.", "Here, it works."],
@@ -110,6 +111,7 @@ const pt: Texts = {
   description:
     "App grátis e de código aberto para Windows. Chega de copiar e colar resposta de chatbot: aqui a IA que você já paga mexe no seu PC de verdade, e só depois que você deixa.",
   home: "OpenDoo, início",
+  language: "Idioma",
   download: "Baixar",
   hero: {
     title: ["Sua IA fala demais.", "Aqui ela trabalha."],
@@ -198,6 +200,7 @@ const es: Texts = {
   description:
     "App gratis y de código abierto para Windows. Basta de copiar y pegar respuestas de chatbot: aquí la IA que ya pagas trabaja de verdad en tu PC, y solo después de que lo permitas.",
   home: "OpenDoo, inicio",
+  language: "Idioma",
   download: "Descargar",
   hero: {
     title: ["Tu IA habla demasiado.", "Aquí, trabaja."],
@@ -287,6 +290,7 @@ const fr: Texts = {
   description:
     "Application gratuite et open source pour Windows. Fini de copier-coller les réponses d'un chatbot : ici, l'IA que vous payez déjà travaille vraiment sur votre PC, et seulement quand vous le permettez.",
   home: "OpenDoo, accueil",
+  language: "Langue",
   download: "Télécharger",
   hero: {
     title: ["Votre IA parle trop.", "Ici, elle travaille."],
@@ -375,6 +379,7 @@ const zh: Texts = {
   description:
     "免费开源的 Windows 应用。别再复制粘贴聊天机器人的回答了：在这里，你已经付费的 AI 会真正在你的电脑上干活，而且只在你同意之后。",
   home: "OpenDoo 首页",
+  language: "语言",
   download: "下载",
   hero: {
     title: ["你的 AI 话太多。", "在这里，它干活。"],
@@ -463,6 +468,7 @@ const ja: Texts = {
   description:
     "Windows向けの無料オープンソースアプリ。チャットボットの回答をコピペするのはもう終わり。すでに払っているAIが、あなたの許可を得てから、PCで実際に作業します。",
   home: "OpenDoo ホーム",
+  language: "言語",
   download: "ダウンロード",
   hero: {
     title: ["あなたのAIは、しゃべりすぎ。", "ここでは、ちゃんと働く。"],

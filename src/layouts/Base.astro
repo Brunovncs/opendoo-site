@@ -13,6 +13,7 @@ const t = texts[lang];
 const site = Astro.site ?? new URL("https://opendoo.brunovncs.workers.dev");
 const canonical = new URL(path[lang], site).href;
 const og = new URL("/og.png", site).href;
+const others = Object.fromEntries(langs.filter((l) => l !== "en").map((l) => [l, path[l]]));
 ---
 
 <!doctype html>
@@ -20,6 +21,26 @@ const og = new URL("/og.png", site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {
+      lang === "en" && (
+        <script define:vars={{ others }}>
+          // "/" sends the visitor to their language: the one they picked before, else the first one in the browser's list that the site has.
+          try {
+            let pick = localStorage.getItem("lang");
+            if (!pick) {
+              for (const tag of navigator.languages ?? [navigator.language]) {
+                const base = tag.toLowerCase().split("-")[0];
+                if (base === "en" || others[base]) {
+                  pick = base;
+                  break;
+                }
+              }
+            }
+            if (pick && others[pick]) location.replace(others[pick] + location.search + location.hash);
+          } catch {}
+        </script>
+      )
+    }
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
     <link rel="canonical" href={canonical} />

@@ -67,6 +67,23 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
       <a href={path[lang]} aria-label={t.home}><img src="/logo.png" alt="OpenDoo" width="150" height="40" /></a>
       <nav aria-label="Main">
         <a class="navl" href={repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <details class="lang-menu">
+          <summary aria-label={`${t.language}: ${langName[lang]}`}>
+            <Icon name="globe" size={16} />
+            <span class="lang-now">{langName[lang]}</span>
+            <Icon name="chevron-down" size={14} class="chev" />
+          </summary>
+          <ul>
+            {langs.map((l) => (
+              <li>
+                <a href={path[l]} hreflang={htmlLang[l]} lang={htmlLang[l]} data-lang={l} aria-current={l === lang ? "page" : undefined}>
+                  {langName[l]}
+                  {l === lang && <Icon name="check" size={14} stroke={2} />}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
         <a class="key sig k-sm" href={release.download}>{t.download}</a>
       </nav>
     </div>
@@ -329,13 +346,33 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
       <a href={t.footer.newsUrl} target="_blank" rel="noopener noreferrer">{t.footer.news}</a>
       <a href={`${repoUrl}/issues/new/choose`} target="_blank" rel="noopener noreferrer">{t.footer.issue}</a>
       {langs.map((l) => (
-        <a href={path[l]} hreflang={htmlLang[l]} lang={htmlLang[l]} aria-current={l === lang ? "page" : undefined}>{langName[l]}</a>
+        <a href={path[l]} hreflang={htmlLang[l]} lang={htmlLang[l]} data-lang={l} aria-current={l === lang ? "page" : undefined}>{langName[l]}</a>
       ))}
     </nav>
   </footer>
 </Base>
 
 <script>
+  // A language picked by hand wins over the browser's language on the next visit to "/".
+  document.addEventListener("click", (e) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>("a[data-lang]");
+    if (link)
+      try {
+        localStorage.setItem("lang", link.dataset.lang ?? "");
+      } catch {}
+  });
+
+  const menu = document.querySelector<HTMLDetailsElement>(".lang-menu");
+  document.addEventListener("click", (e) => {
+    if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu?.open) {
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    }
+  });
+
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const scenes = [...document.querySelectorAll<HTMLElement>("[data-scene]")];
