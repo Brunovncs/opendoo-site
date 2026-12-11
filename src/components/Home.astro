@@ -2,7 +2,9 @@
 import Base from "../layouts/Base.astro";
 import categories from "../data/actions.json";
 import { langName, langs, path, repoUrl, texts, type Lang } from "../i18n";
+import { brandLines } from "../lib/icons";
 import { latestRelease } from "../lib/release";
+import Icon from "./Icon.astro";
 
 interface Props {
   lang: Lang;
@@ -10,192 +12,296 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = texts[lang];
+const s = t.story;
 const release = await latestRelease();
 const check = "M5 12l5 5L20 7";
 const windows = "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z";
-const agents = [
-  ["ChatGPT", "Codex"],
-  ["Gemini", "Antigravity"],
-  ["Claude", "Claude Code"],
-  ["GitHub Copilot"],
-  ["Cursor"],
-  ["OpenCode"],
-  ["LM Studio"],
-  ["Ollama"],
-  ["OpenRouter"],
-  [t.ai.apiKey],
+
+const all = categories.flatMap((c) => c.actions);
+const byId = new Map(all.map((a) => [a.id, a]));
+const pick = (ids: string[]) =>
+  ids.flatMap((id) => {
+    const a = byId.get(id);
+    return a ? [{ id, label: a[lang], icon: a.icon, sum: a.sum[lang] }] : [];
+  });
+const quick = pick(["analisar-pc", "liberar-espaco", "diagnosticar-internet", "golpe", "senha-vazada"]);
+const recommended = pick(["backup-formatar", "faxina-disco", "pc-lento-real"]);
+const navNames = ["house", "store", "layout-bento", "history"];
+const github =
+  "M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z";
+const perRow = Math.ceil(all.length / 3);
+const rows = [0, 1, 2].map((r) => all.slice(r * perRow, (r + 1) * perRow).map((a, i) => ({ label: a[lang], sig: (i + r * 2) % 6 === 2 })));
+
+const agents = ["ChatGPT", "Gemini", "Claude", "GitHub Copilot", "Cursor", "OpenCode", "LM Studio", "Ollama", "OpenRouter", t.ai.apiKey];
+
+const words = t.privacy.statement.split(" ");
+const wordRange = (i: number) => `--s:${((i / words.length) * 0.7 + 0.05).toFixed(3)};--e:${((i / words.length) * 0.7 + 0.13).toFixed(3)}`;
+
+const stepRanges = [
+  [-1, 0.3],
+  [0.3, 0.64],
+  [0.64, 9],
 ];
-const memory = [21, 10, 9, 44];
+const toolRanges = [0.1, 0.16, 0.22];
+const memory = [21, 10, 44];
 const startup = ["Spotify", "Steam", "Discord"];
-const blueScreens = [12, 8, 20, 12, 56, 100];
-const dec = (n: string) => (lang === "en" ? n : n.replace(".", ","));
+const r = (a: number, b: number) => `--s:${a};--e:${b}`;
 ---
 
 <Base lang={lang}>
-  <header class="wrap top">
-    <a href={path[lang]} aria-label={t.home}><img src="/logo.png" alt="OpenDoo" width="150" height="40" /></a>
-    <nav aria-label="Main">
-      <a class="navl" href="#actions">{t.nav.actions}</a>
-      <a class="navl" href="#how">{t.nav.how}</a>
-      <a class="navl" href="#privacy">{t.nav.privacy}</a>
-      <a class="navl" href={repoUrl}>GitHub</a>
-      <a class="key sig k-sm" href={release.download}>{t.nav.download}</a>
-    </nav>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="top">
+    <div class="wrap top-in">
+      <a href={path[lang]} aria-label={t.home}><img src="/logo.png" alt="OpenDoo" width="150" height="40" /></a>
+      <nav aria-label="Main">
+        <a class="navl" href={repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="key sig k-sm" href={release.download}>{t.download}</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="main">
-    <section class="hero">
-      <svg class="waves" aria-hidden="true" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice">
-        <g fill="none" stroke-linecap="round" stroke-width="16">
-          <path d="M1170 -20 C 1200 200, 1300 320, 1480 330" stroke="#2f2f2f"></path>
-          <path d="M1240 -20 C 1270 150, 1350 250, 1480 268" stroke="#2f2f2f"></path>
-          <path d="M1310 -20 C 1340 100, 1400 180, 1480 200" stroke="#ffeaa7"></path>
-          <path d="M-40 640 C 320 690, 760 720, 1480 600" stroke="#ffeaa7"></path>
-          <path d="M-40 700 C 360 750, 820 780, 1480 670" stroke="#2f2f2f"></path>
+  <main>
+    <section class="hero scene" data-scene="out">
+      <svg class="waves" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke-linecap="round">
+          <path pathLength="1" d="M-40 470 C 300 520, 720 560, 1480 420" stroke="#ffeaa7" stroke-width="3" opacity=".55"></path>
+          <path pathLength="1" d="M-40 510 C 340 570, 780 610, 1480 470" stroke="#3a3a3a" stroke-width="3"></path>
+          <path pathLength="1" d="M-40 550 C 380 620, 840 660, 1480 520" stroke="#2a2a2a" stroke-width="3"></path>
         </g>
       </svg>
-      <div class="wrap">
-        <div class="hero-copy">
-          <h1>{t.hero.title}</h1>
-          <p class="hero-lead">{t.hero.lead}</p>
-          <div class="row">
-            <a class="key sig k-lg" href={release.download}>
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={windows}></path></svg>
-              {t.hero.download}
-            </a>
-            <a class="key sec k-lg" href={repoUrl}>
-              <svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg>
-              {t.hero.code}
-            </a>
-          </div>
-          <p class="hero-meta">{t.hero.meta}</p>
+      <div class="wrap hero-copy">
+        {release.version && (
+          <a class="news" href={t.footer.newsUrl} target="_blank" rel="noopener noreferrer">
+            <span class="news-dot"></span>{t.hero.news} {release.version}
+            <svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        )}
+        <h1>{t.hero.title.map((line, i) => <span class={i === 0 ? "h-a" : "h-b"}>{line} </span>)}</h1>
+        <p class="hero-lead">{t.hero.lead}</p>
+        <div class="hero-act">
+          <a class="key sig k-lg" href={release.download}>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={windows}></path></svg>
+            {t.hero.download}
+          </a>
+          <a class="key sec k-lg" href={repoUrl} target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={github}></path></svg>
+            {t.hero.github}
+          </a>
         </div>
-
-        <div class="hero-demo" aria-hidden="true">
-          <div class="chat">
-            <span class="you">{t.demo.ask}</span>
-            <span class="tool"><svg class="i" width="14" height="14" viewBox="0 0 24 24"><path d={check}></path></svg>{t.demo.tool}</span>
-            <div class="verdict"><span class="dot"></span><div><strong>{t.demo.verdict}</strong><span class="sub">{t.demo.verdictSub}</span></div></div>
-            <div class="card">
-              <div class="card-h"><span class="h3c">{t.demo.memory}</span><span class="sub">{t.demo.of}</span></div>
-              {t.demo.rows.map(([name, value], i) => (
-                <div class="barrow">
-                  <span>{name}</span>
-                  <div class="track"><div class="fill" style={`width:${memory[i]}%;background:${i === 0 ? "#f2c46b" : i === 3 ? "oklch(36% 0 0)" : "oklch(52% 0 0)"}`}></div></div>
-                  <span class="v">{value}</span>
-                </div>
-              ))}
-            </div>
-            <div class="card">
-              <span class="h3c">{t.demo.startup}</span>
-              <div>
-                {startup.map((name) => (
-                  <div class="opt"><span class="box on"><svg class="i" width="12" height="12" viewBox="0 0 24 24" style="stroke-width:3"><path d={check}></path></svg></span><span>{name}</span></div>
-                ))}
-                <div class="opt"><span class="box"></span><span>OneDrive</span><span class="badge">{t.demo.careful}</span></div>
-              </div>
-              <div class="row" style="gap:12px;align-items:center"><span class="key sig k-sm">{t.demo.remove}</span><span class="sub">{t.demo.undo}</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="actions" class="wrap block" style="padding-top:40px;gap:28px">
-      <div class="intro">
-        <h2 class="sec-h">{t.actions.title}</h2>
-        <p class="lead">{t.actions.lead}</p>
-      </div>
-      <div class="tabs" role="group" aria-label={t.actions.categories}>
-        {categories.map((c, i) => (
-          <button type="button" class="tab" aria-pressed={i === 0 ? "true" : "false"} aria-controls={`cat-${c.id}`} data-cat={c.id}>
-            {c.name[lang]}<span class="n">{c.actions.length}</span>
-          </button>
-        ))}
-      </div>
-      {categories.map((c, i) => (
-        <ul class="keys" id={`cat-${c.id}`} hidden={i !== 0}>
-          {c.actions.map((a) => <li class="key sec k-md">{a[lang]}</li>)}
-        </ul>
-      ))}
-    </section>
-
-    <section id="how" class="wrap block">
-      <h2 class="sec-h">{t.how.title}</h2>
-      <div class="panels">
-        <article class="panel">
-          <div class="vis" aria-hidden="true">
-            {t.how.tools.map((line, i) =>
-              i < t.how.tools.length - 1 ? (
-                <span class="tool"><svg class="i" width="14" height="14" viewBox="0 0 24 24"><path d={check}></path></svg>{line}</span>
-              ) : (
-                <span class="tool now">{line}</span>
-              ),
-            )}
-          </div>
-          <h3>{t.how.toolsTitle}</h3>
-          <p>{t.how.toolsText}</p>
-        </article>
-        <article class="panel">
-          <div class="vis" aria-hidden="true">
-            <div class="card-h"><span class="h3c">{t.how.chart}</span><span class="sub">2026</span></div>
-            <div class="bars">{blueScreens.map((h) => <div class={h > 50 ? "hot" : undefined} style={`height:${h}%`}></div>)}</div>
-            <div class="months sub">{t.how.months.map((m) => <span>{m}</span>)}</div>
-          </div>
-          <h3>{t.how.chartTitle}</h3>
-          <p>{t.how.chartText}</p>
-        </article>
-        <article class="panel">
-          <div class="vis" aria-hidden="true">
-            <span class="h3c">{t.how.confirm}</span>
-            <span class="sub mono">setup_old.exe · {dec("1.2")} GB<br />video_final (1).mp4 · 840 MB<br />backup-2023.zip · {dec("3.1")} GB</span>
-            <div class="row" style="gap:10px"><span class="key sig k-sm">{t.how.approve}</span><span class="key sec k-sm">{t.how.notNow}</span></div>
-          </div>
-          <h3>{t.how.confirmTitle}</h3>
-          <p>{t.how.confirmText}</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap split">
-      <div>
-        <h2 class="sec-h">{t.ai.title}</h2>
-        <p class="lead">{t.ai.lead}</p>
-        <ul class="pills">
-          {agents.map(([name, via]) => (
-            <li class="pill">{name}{via && <span class="sub">{t.ai.via} {via}</span>}</li>
+        <ul class="chips">
+          {t.hero.chips.map((c) => (
+            <li><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={check}></path></svg>{c}</li>
           ))}
         </ul>
       </div>
-      <div class="usage" aria-hidden="true">
-        <div class="card-h"><span class="h3c">Claude Code</span><span class="sub">{t.ai.plan}</span></div>
-        <div class="meter"><div><span>{t.ai.hours}</span><span class="sub">62% {t.ai.left}</span></div><div class="track"><div class="fill" style="width:38%;background:var(--sig)"></div></div></div>
-        <div class="meter"><div><span>{t.ai.week}</span><span class="sub">36% {t.ai.left}</span></div><div class="track"><div class="fill" style="width:64%;background:var(--sig)"></div></div></div>
-        <p>{t.ai.usage}</p>
+
+      <div class="showcase" aria-hidden="true">
+        <div class="tilt">
+          <div class="app-frame">
+            <div class="app" data-phase="home">
+              <div class="titlebar">
+                <img src="/apple-touch-icon.png" alt="" width="16" height="16" />
+                <span>OpenDoo</span>
+                <span class="wc">
+                  <i><svg viewBox="0 0 10 10"><path d="M0 5.5h10"></path></svg></i>
+                  <i><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" rx="1.5"></rect></svg></i>
+                  <i><svg viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9"></path></svg></i>
+                </span>
+              </div>
+              <div class="app-body">
+                <aside class="side">
+                  <div class="brand-row">
+                    <span class="mark"></span>
+                    <b>OpenDoo</b>
+                    <span class="collapse"><Icon name="panel-left-close" size={18} /></span>
+                  </div>
+                  <div class="side-nav">
+                    {t.app.nav.map((n, i) => (
+                      <span class={i === 0 ? "si on" : "si"}><Icon name={navNames[i]!} />{n}</span>
+                    ))}
+                  </div>
+                  <div class="side-bottom">
+                    <span class="si"><Icon name="settings" />{t.app.settings}</span>
+                    <div class="side-foot">
+                      <span class="agent"><span class="tile t22"><img src="/agents/openai.svg" alt="" width="13" height="13" /></span>ChatGPT</span>
+                      <span class="theme"><Icon name="moon" size={16} /></span>
+                    </div>
+                  </div>
+                </aside>
+                <div class="app-main">
+                  <svg class="lines" viewBox="-40 -30 300 200" preserveAspectRatio="xMinYMin slice">
+                    {brandLines.map((d) => <path d={d}></path>)}
+                  </svg>
+                  <div class="pane pane-home">
+                    <h3><span data-greet={JSON.stringify(t.app.greet)}>{t.app.greet[2]}</span>. {t.app.question}</h3>
+                    <div class="composer"><span>{t.app.placeholder}</span><span class="send"><Icon name="arrow-up" size={16} /></span></div>
+                    <div class="below">
+                      <span class="model"><span class="tile t20"><img src="/agents/openai.svg" alt="" width="12" height="12" /></span>{t.app.model}</span>
+                      <div class="examples">{t.app.examples.map((e) => <span class="kc ex">{e}</span>)}</div>
+                    </div>
+                    <div class="sec-row"><h4>{t.app.quick}</h4><span>{t.app.allActions}</span></div>
+                    <div class="quick">
+                      {quick.map((a, i) => (
+                        <span class="kc qk" data-target={a.id === "golpe" ? "" : undefined}>
+                          <Icon name={a.icon} size={26} />
+                          <kbd>{i + 1}</kbd>
+                          <b>{a.label}</b>
+                        </span>
+                      ))}
+                    </div>
+                    <div class="sec-row"><h4>{t.app.recommended}</h4><span>{t.app.seeStore}</span></div>
+                    <div class="cards">
+                      {recommended.map((a) => (
+                        <div class="rec">
+                          <span class="rec-icon"><Icon name={a.icon} size={18} /></span>
+                          <b>{a.label}</b>
+                          <p>{a.sum}</p>
+                          <div class="rec-foot"><span>OpenDoo <Icon name="check" size={11} stroke={2} /></span><span class="rec-add">{t.app.add}</span></div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div class="pane pane-chat">
+                    <span class="you ci" style="--i:0">{t.app.ask}</span>
+                    <span class="app-step ci" style="--i:1"><Icon name="check" size={16} stroke={2} />{t.app.tool}</span>
+                    <div class="verdict-card ci" style="--i:2">
+                      <Icon name="circle-alert" size={24} />
+                      <div><strong>{t.app.verdict}</strong><span>{t.app.verdictSub}</span></div>
+                    </div>
+                    <div class="signs ci" style="--i:3">
+                      <strong>{t.app.signsTitle}</strong>
+                      {t.app.signs.map((sign) => <span class="sign"><i></i>{sign}</span>)}
+                    </div>
+                    <div class="ci" style="--i:4"><span class="kc next" data-next><Icon name="key-round" size={18} />{t.app.next}</span></div>
+                    <div class="composer reply"><span>{t.app.placeholder}</span><span class="send"><Icon name="arrow-up" size={16} /></span></div>
+                  </div>
+                </div>
+              </div>
+              <svg class="cursor" width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z" fill="#f3f3f3" stroke="#161616" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="privacy" class="wrap block">
-      <div class="intro">
-        <h2 class="sec-h">{t.privacy.title}</h2>
-        <p class="lead">{t.privacy.lead}</p>
+    <section class="story scene" data-scene="sticky" style="--p:1">
+      <div class="stage">
+        <div class="wrap stage-in">
+          <div class="steps">
+            <div class="step-texts">
+              {s.steps.map(([title, text], i) => (
+                <div class="step" style={r(stepRanges[i]![0]!, stepRanges[i]![1]!)}>
+                  <h2>{title}</h2>
+                  <p>{text}</p>
+                </div>
+              ))}
+            </div>
+            <div class="rail" aria-hidden="true">
+              {stepRanges.map(([a, b]) => <span style={r(Math.max(a!, 0), Math.min(b!, 1))}></span>)}
+            </div>
+          </div>
+
+          <div class="card-fit" aria-hidden="true">
+            <div class="chat">
+              <span class="you rv" style={r(0.02, 0.08)}>{s.ask}</span>
+              {s.tools.map((line, i) => (
+                <span class="tool rv" style={r(toolRanges[i]!, toolRanges[i]! + 0.05)}>
+                  <svg class="i" width="14" height="14" viewBox="0 0 24 24"><path d={check}></path></svg>{line}
+                </span>
+              ))}
+              <div class="verdict rv" style={r(0.32, 0.38)}><span class="dot"></span><div><strong>{s.verdict}</strong><span class="sub">{s.verdictSub}</span></div></div>
+              <div class="card rv" style={r(0.38, 0.43)}>
+                <span class="h3c">{s.memory}</span>
+                {s.rows.map(([name, value], i) => (
+                  <div class="barrow grow" style={`${r(0.43 + i * 0.03, 0.53 + i * 0.03)};--w:${memory[i]}%`}>
+                    <span>{name}</span>
+                    <div class="track"><div class={i === 0 ? "fill warm" : i === 2 ? "fill dim" : "fill"}></div></div>
+                    <span class="v">{value}</span>
+                  </div>
+                ))}
+              </div>
+              <div class="card rv" style={`${r(0.64, 0.7)};--h:320px`}>
+                <span class="h3c">{s.startup}</span>
+                <div>
+                  {startup.map((name, i) => (
+                    <div class="opt tick" style={r(0.71 + i * 0.03, 0.73 + i * 0.03)}><span class="box"><svg class="i" width="12" height="12" viewBox="0 0 24 24"><path d={check}></path></svg></span><span>{name}</span></div>
+                  ))}
+                  <div class="opt"><span class="box off"></span><span>OneDrive</span><span class="badge">{t.story.careful}</span></div>
+                </div>
+                <div class="card-foot">
+                  <span class="key sig k-sm press" style={r(0.84, 0.87)}>{s.remove}</span>
+                  <span class="done rv" style={r(0.88, 0.94)}><svg class="i" width="14" height="14" viewBox="0 0 24 24"><path d={check}></path></svg>{s.done}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="facts">
-        {t.privacy.facts.map(([title, text]) => (
-          <div class="fact"><h3>{title}</h3><p>{text}</p></div>
+    </section>
+
+    <section class="actions scene" data-scene="view" style="--p:.5">
+      <div class="wrap count-line">
+        <span class="count" data-count={all.length}>{all.length}</span>
+        <span class="count-label">{t.actions.label}</span>
+      </div>
+      <div class="rows" aria-label={t.actions.label}>
+        {rows.map((row, i) => (
+          <ul class="row-keys" style={`--dir:${i % 2 ? -1 : 1}`}>
+            {row.map((k) => <li class={k.sig ? "key sig k-md" : "key sec k-md"}>{k.label}</li>)}
+          </ul>
         ))}
       </div>
+      <p class="wrap note">{t.actions.note}</p>
     </section>
 
-    <section class="wrap">
-      <div class="cta">
-        <img src="/logo.png" alt="" width="210" height="56" />
-        <h2 class="sec-h">{t.cta.title}</h2>
-        <a class="key sig k-lg" href={release.download}>
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={windows}></path></svg>
-          {t.hero.download}
-        </a>
-        <p>{release.version && `${t.cta.version} ${release.version}. `}{t.cta.note}</p>
+    <section class="ai scene" data-scene="view" style="--p:.5">
+      <div class="wrap ai-in">
+        <div class="ai-copy rv" style={r(0.1, 0.35)}>
+          <h2 class="sec-h">{t.ai.title}</h2>
+          <p class="lead">{t.ai.lead}</p>
+        </div>
+        <div class="orbit">
+          <span class="orbit-line" aria-hidden="true"></span>
+          <img class="orbit-core" src="/apple-touch-icon.png" alt="" width="104" height="104" />
+          <ul>
+            {agents.map((name, i) => (
+              <li style={`--a:${(i * 360) / agents.length}deg`}><span>{name}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy scene" data-scene="sticky" style="--p:1">
+      <div class="stage stage-privacy">
+        <div class="wrap">
+          <p class="statement">
+            {words.map((w, i) => <span class="word" style={wordRange(i)}>{w} </span>)}
+          </p>
+          <div class="facts">
+            {t.privacy.facts.map(([title, text], i) => (
+              <div class="fact rv" style={r(0.78 + i * 0.04, 0.86 + i * 0.04)}><h3>{title}</h3><p>{text}</p></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta scene" data-scene="view" style="--p:.6">
+      <div class="wrap cta-in">
+        <img class="cta-icon" src="/apple-touch-icon.png" alt="" width="128" height="128" />
+        <h2 class="sec-h rv" style={r(0.14, 0.34)}>{t.cta.title}</h2>
+        <div class="hero-act rv" style={r(0.2, 0.4)}>
+          <a class="key sig k-lg" href={release.download}>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={windows}></path></svg>
+            {t.hero.download}
+          </a>
+          <a class="key sec k-lg" href={repoUrl} target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={github}></path></svg>
+            {t.hero.github}
+          </a>
+        </div>
+        {release.version && <p class="cta-note">{t.cta.version} {release.version} · {t.hero.chips[3]}</p>}
       </div>
     </section>
   </main>
@@ -206,9 +312,9 @@ const dec = (n: string) => (lang === "en" ? n : n.replace(".", ","));
       <span>{t.footer.trademarks}</span>
     </div>
     <nav aria-label="Footer">
-      <a href={repoUrl}>GitHub</a>
-      <a href={t.footer.newsUrl}>{t.footer.news}</a>
-      <a href={`${repoUrl}/issues/new/choose`}>{t.footer.issue}</a>
+      <a href={repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={t.footer.newsUrl} target="_blank" rel="noopener noreferrer">{t.footer.news}</a>
+      <a href={`${repoUrl}/issues/new/choose`} target="_blank" rel="noopener noreferrer">{t.footer.issue}</a>
       {langs.map((l) => (
         <a href={path[l]} hreflang={l === "pt" ? "pt-BR" : l} lang={l === "pt" ? "pt-BR" : l} aria-current={l === lang ? "page" : undefined}>{langName[l]}</a>
       ))}
@@ -217,15 +323,165 @@ const dec = (n: string) => (lang === "en" ? n : n.replace(".", ","));
 </Base>
 
 <script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>(".tab[data-cat]");
-  for (const tab of tabs) {
-    tab.addEventListener("click", () => {
-      for (const other of tabs) {
-        const on = other === tab;
-        other.setAttribute("aria-pressed", String(on));
-        const list = document.getElementById(`cat-${other.dataset.cat}`);
-        if (list) list.hidden = !on;
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const scenes = [...document.querySelectorAll<HTMLElement>("[data-scene]")];
+  const header = document.querySelector<HTMLElement>(".top");
+  const counter = document.querySelector<HTMLElement>("[data-count]");
+  const fits = [...document.querySelectorAll<HTMLElement>(".card-fit")];
+  const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+  function frame() {
+    ticking = false;
+    const vh = innerHeight;
+    for (const el of scenes) {
+      const box = el.getBoundingClientRect();
+      const kind = el.dataset.scene;
+      const p =
+        kind === "sticky" ? -box.top / Math.max(1, box.height - vh) : kind === "out" ? -box.top / box.height : (vh - box.top) / (vh + box.height);
+      el.style.setProperty("--p", clamp(p).toFixed(4));
+      if (counter && el.contains(counter)) {
+        counter.textContent = String(Math.round(Number(counter.dataset.count) * clamp((p - 0.05) / 0.35)));
       }
-    });
+    }
+    const max = root.scrollHeight - vh;
+    root.style.setProperty("--page", clamp(scrollY / Math.max(1, max)).toFixed(4));
+    header?.classList.toggle("scrolled", scrollY > 8);
+  }
+
+  function fit() {
+    for (const box of fits) {
+      const card = box.firstElementChild as HTMLElement | null;
+      if (!card) continue;
+      const scene = box.closest<HTMLElement>("[data-scene]");
+      const p = scene?.style.getPropertyValue("--p") ?? "";
+      scene?.style.setProperty("--p", "1");
+      card.style.setProperty("--k", "1");
+      const k = Math.min(1, box.clientHeight / card.offsetHeight);
+      if (scene) scene.style.setProperty("--p", p || "1");
+      card.style.setProperty("--k", k.toFixed(3));
+    }
+  }
+
+  let ticking = false;
+  const request = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(frame);
+    }
+  };
+
+  function start() {
+    if (reduce.matches) {
+      for (const el of scenes) el.style.setProperty("--p", el.dataset.scene === "out" ? "0" : "1");
+      if (counter) counter.textContent = counter.dataset.count ?? "";
+      root.classList.remove("motion");
+      fit();
+      return;
+    }
+    root.classList.add("motion");
+    fit();
+    frame();
+  }
+
+  addEventListener("scroll", () => !reduce.matches && request(), { passive: true });
+  addEventListener("resize", () => {
+    fit();
+    request();
+  });
+  reduce.addEventListener("change", start);
+  start();
+
+  const appFrame = document.querySelector<HTMLElement>(".app-frame");
+  const app = appFrame?.querySelector<HTMLElement>(".app");
+
+  function scaleApp() {
+    if (!appFrame || !app) return;
+    const width = appFrame.clientWidth;
+    const compact = width < 700;
+    app.classList.toggle("compact", compact);
+    const dw = compact ? 520 : 1280;
+    const dh = compact ? 860 : 800;
+    const k = width / dw;
+    app.style.width = `${dw}px`;
+    app.style.height = `${dh}px`;
+    app.style.transform = `scale(${k})`;
+    appFrame.style.height = `${dh * k}px`;
+  }
+  scaleApp();
+  addEventListener("resize", scaleApp);
+
+  const greet = app?.querySelector<HTMLElement>("[data-greet]");
+  if (greet) {
+    const hour = new Date().getHours();
+    const names = JSON.parse(greet.dataset.greet ?? "[]") as string[];
+    greet.textContent = names[hour < 5 || hour >= 18 ? 0 : hour < 12 ? 1 : 2] ?? greet.textContent;
+  }
+
+  // The hero window plays one action on a loop while it is on screen.
+  const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
+  let demoRun = 0;
+  let demoVisible = false;
+
+  function centerOf(el: HTMLElement): [number, number] {
+    let x = el.offsetWidth * 0.55;
+    let y = el.offsetHeight * 0.62;
+    let node: HTMLElement | null = el;
+    while (node && node !== app) {
+      x += node.offsetLeft;
+      y += node.offsetTop;
+      node = node.offsetParent as HTMLElement | null;
+    }
+    return [x, y];
+  }
+
+  async function demo(run: number) {
+    if (!app) return;
+    const cursor = app.querySelector<SVGElement>(".cursor");
+    const target = app.querySelector<HTMLElement>("[data-target]");
+    const next = app.querySelector<HTMLElement>("[data-next]");
+    if (!cursor || !target || !next) return;
+    const live = () => run === demoRun;
+    const move = ([x, y]: [number, number]) => (cursor.style.translate = `${x}px ${y}px`);
+    while (live()) {
+      app.dataset.phase = "home";
+      target.classList.remove("pressed");
+      move([app.clientWidth * 0.8, app.clientHeight * 0.95]);
+      await sleep(1100);
+      if (!live()) return;
+      move(centerOf(target));
+      await sleep(1300);
+      if (!live()) return;
+      cursor.classList.add("click");
+      target.classList.add("pressed");
+      await sleep(420);
+      cursor.classList.remove("click");
+      await sleep(380);
+      if (!live()) return;
+      app.dataset.phase = "chat";
+      await sleep(2900);
+      if (!live()) return;
+      move(centerOf(next));
+      await sleep(3600);
+    }
+  }
+
+  function setDemo(on: boolean) {
+    demoRun++;
+    if (!app) return;
+    if (reduce.matches) {
+      app.dataset.phase = "chat";
+      return;
+    }
+    if (on && !document.hidden) void demo(demoRun);
+  }
+
+  if (app) {
+    new IntersectionObserver(([entry]) => {
+      demoVisible = !!entry?.isIntersecting;
+      setDemo(demoVisible);
+    }).observe(app);
+    document.addEventListener("visibilitychange", () => setDemo(demoVisible));
+    reduce.addEventListener("change", () => setDemo(demoVisible));
   }
 </script>

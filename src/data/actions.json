@@ -11,79 +11,157 @@
         "id": "faxina-disco",
         "pt": "Faxina segura no disco",
         "en": "Safe disk cleanup",
-        "es": "Limpieza segura del disco"
+        "es": "Limpieza segura del disco",
+        "icon": "hard-drive",
+        "sum": {
+          "pt": "Libere espaço limpando caches e arquivos temporários do Windows, com prévia de tudo.",
+          "en": "Free up space by clearing Windows caches and temporary files, with a preview of everything.",
+          "es": "Libera espacio limpiando cachés y archivos temporales de Windows, con vista previa de todo."
+        }
       },
       {
         "id": "pc-lento-real",
         "pt": "Por que meu PC está lento?",
         "en": "Why is my PC slow?",
-        "es": "¿Por qué mi PC está lenta?"
+        "es": "¿Por qué mi PC está lenta?",
+        "icon": "gauge",
+        "sum": {
+          "pt": "Inicialização, memória, disco e serviços, com o que resolver primeiro.",
+          "en": "Startup, memory, disk and services, with what to fix first.",
+          "es": "Inicio, memoria, disco y servicios, con lo que conviene resolver primero."
+        }
       },
       {
         "id": "telas-azuis",
         "pt": "Telas azuis e travamentos",
         "en": "Blue screens and crashes",
-        "es": "Pantallas azules y bloqueos"
+        "es": "Pantallas azules y bloqueos",
+        "icon": "shield-alert",
+        "sum": {
+          "pt": "Descubra o que está derrubando o Windows.",
+          "en": "Find out what keeps bringing Windows down.",
+          "es": "Descubre qué está haciendo caer a Windows."
+        }
       },
       {
         "id": "drivers",
         "pt": "Conferir os drivers",
         "en": "Check the drivers",
-        "es": "Revisar los drivers"
+        "es": "Revisar los drivers",
+        "icon": "cpu",
+        "sum": {
+          "pt": "Ache os drivers com problema, esquecidos ou muito antigos.",
+          "en": "Find drivers that are broken, left behind or very old.",
+          "es": "Encuentra los drivers con problemas, olvidados o muy antiguos."
+        }
       },
       {
         "id": "resolver-erro",
         "pt": "Apareceu um erro, e agora?",
         "en": "An error popped up. Now what?",
-        "es": "Apareció un error, ¿y ahora?"
+        "es": "Apareció un error, ¿y ahora?",
+        "icon": "circle-alert",
+        "sum": {
+          "pt": "Cole a mensagem de erro e receba o que ela quer dizer e como resolver.",
+          "en": "Paste the error message and find out what it means and how to fix it.",
+          "es": "Pega el mensaje de error y recibe qué significa y cómo resolverlo."
+        }
       },
       {
         "id": "tirar-bloatware",
         "pt": "Tirar programas que vieram com o PC",
         "en": "Remove programs that came with the PC",
-        "es": "Quitar los programas que vinieron con la PC"
+        "es": "Quitar los programas que vinieron con la PC",
+        "icon": "package-x",
+        "sum": {
+          "pt": "Remova testes grátis, jogos e anúncios que você nunca pediu.",
+          "en": "Get rid of free trials, games and ads you never asked for.",
+          "es": "Elimina pruebas gratis, juegos y anuncios que nunca pediste."
+        }
       },
       {
         "id": "pc-para-jogos",
         "pt": "Deixar o PC melhor para jogos",
         "en": "Make the PC better for gaming",
-        "es": "Mejorar la PC para juegos"
+        "es": "Mejorar la PC para juegos",
+        "icon": "gamepad",
+        "sum": {
+          "pt": "Veja o que rouba desempenho dos jogos e o que vale mudar.",
+          "en": "See what steals performance from your games and what's worth changing.",
+          "es": "Mira qué le roba rendimiento a los juegos y qué vale la pena cambiar."
+        }
       },
       {
         "id": "desfazer-mudanca",
         "pt": "Desfazer uma mudança",
         "en": "Undo a change",
-        "es": "Deshacer un cambio"
+        "es": "Deshacer un cambio",
+        "icon": "undo",
+        "sum": {
+          "pt": "Veja o que o OpenDoo já mudou no Windows e volte atrás.",
+          "en": "See what OpenDoo has already changed in Windows and roll it back.",
+          "es": "Mira lo que OpenDoo ya cambió en Windows y vuelve atrás."
+        }
       },
       {
         "id": "analisar-pc",
         "pt": "Analisar meu PC",
         "en": "Check my PC",
-        "es": "Analizar mi PC"
+        "es": "Analizar mi PC",
+        "icon": "monitor",
+        "sum": {
+          "pt": "Descubra o que deixa o computador lento ou instável.",
+          "en": "Find out what makes your computer slow or unstable.",
+          "es": "Descubre qué hace que tu computadora esté lenta o inestable."
+        }
       },
       {
         "id": "impressora",
         "pt": "Consertar a impressora",
         "en": "Fix the printer",
-        "es": "Arreglar la impresora"
+        "es": "Arreglar la impresora",
+        "icon": "printer",
+        "sum": {
+          "pt": "Destrave a fila de impressão e resolva erros comuns.",
+          "en": "Unjam the print queue and solve common errors.",
+          "es": "Destraba la cola de impresión y resuelve errores comunes."
+        }
       },
       {
         "id": "o-que-e-programa",
         "pt": "O que é este programa? Posso desinstalar?",
         "en": "What is this program? Can I uninstall it?",
-        "es": "¿Qué es este programa? ¿Puedo desinstalarlo?"
+        "es": "¿Qué es este programa? ¿Puedo desinstalarlo?",
+        "icon": "package-x",
+        "sum": {
+          "pt": "Descubra o que é um programa instalado e se faz falta.",
+          "en": "Find out what an installed program is and whether you need it.",
+          "es": "Descubre qué es un programa instalado y si hace falta."
+        }
       },
       {
         "id": "pc-aguenta-jogo",
         "pt": "Meu PC aguenta este jogo ou programa?",
         "en": "Can my PC handle this game or program?",
-        "es": "¿Mi PC aguanta este juego o programa?"
+        "es": "¿Mi PC aguanta este juego o programa?",
+        "icon": "gamepad",
+        "sum": {
+          "pt": "Compare o seu computador com os requisitos oficiais antes de comprar ou baixar.",
+          "en": "Compare your computer with the official requirements before you buy or download.",
+          "es": "Compara tu computadora con los requisitos oficiales antes de comprar o descargar."
+        }
       },
       {
         "id": "backup-formatar",
         "pt": "Backup antes de formatar",
         "en": "Back up before formatting",
-        "es": "Copia de seguridad antes de formatear"
+        "es": "Copia de seguridad antes de formatear",
+        "icon": "archive",
+        "sum": {
+          "pt": "Copie documentos, fotos, Área de Trabalho e Downloads para um HD externo antes de formatar.",
+          "en": "Copy documents, photos, Desktop and Downloads to an external drive before formatting.",
+          "es": "Copia documentos, fotos, Escritorio y Descargas a un disco duro externo antes de formatear."
+        }
       }
     ]
   },
@@ -99,31 +177,61 @@
         "id": "pesquisar-internet",
         "pt": "Pesquisar na internet",
         "en": "Search the internet",
-        "es": "Buscar en internet"
+        "es": "Buscar en internet",
+        "icon": "search",
+        "sum": {
+          "pt": "Faça uma pergunta e receba a resposta com os sites de onde ela veio.",
+          "en": "Ask a question and get the answer with the sites it came from.",
+          "es": "Haz una pregunta y recibe la respuesta con los sitios de donde salió."
+        }
       },
       {
         "id": "noticias-assunto",
         "pt": "Notícias sobre um assunto",
         "en": "News about a topic",
-        "es": "Noticias sobre un tema"
+        "es": "Noticias sobre un tema",
+        "icon": "rss",
+        "sum": {
+          "pt": "As notícias da semana sobre o que você quiser, sem repetição.",
+          "en": "This week's news about anything you want, without repeats.",
+          "es": "Las noticias de la semana sobre lo que quieras, sin repeticiones."
+        }
       },
       {
         "id": "diagnosticar-internet",
         "pt": "Diagnosticar minha internet",
         "en": "Diagnose my internet",
-        "es": "Diagnosticar mi internet"
+        "es": "Diagnosticar mi internet",
+        "icon": "wifi",
+        "sum": {
+          "pt": "Descubra se o problema é no Wi-Fi, no roteador ou na operadora.",
+          "en": "Find out if the problem is the Wi-Fi, the router or your internet provider.",
+          "es": "Descubre si el problema está en el Wi-Fi, en el router o en la compañía de internet."
+        }
       },
       {
         "id": "wifi-lento",
         "pt": "Descobrir por que o Wi-Fi está lento",
         "en": "Find out why the Wi-Fi is slow",
-        "es": "Descubrir por qué el Wi-Fi está lento"
+        "es": "Descubrir por qué el Wi-Fi está lento",
+        "icon": "router",
+        "sum": {
+          "pt": "Veja se o problema é o sinal, o roteador ou a velocidade contratada.",
+          "en": "See if the problem is the signal, the router or the speed you pay for.",
+          "es": "Averigua si el problema es la señal, el router o la velocidad contratada."
+        }
       },
       {
         "id": "operadora-velocidade",
         "pt": "A operadora entrega o que eu pago?",
         "en": "Is my provider delivering what I pay for?",
-        "es": "¿Mi compañía de internet me da lo que pago?"
+        "es": "¿Mi compañía de internet me da lo que pago?",
+        "icon": "gauge",
+        "sum": {
+          "pt": "Meça a velocidade três vezes, compare com a regra da Anatel e receba a reclamação pronta.",
+          "en": "Measure the speed three times, compare with the Anatel rule (Brazil's telecom regulator) and get a ready-made complaint.",
+          "es": "Mide la velocidad tres veces, compárala con la regla de Anatel (Brasil) y recibe el reclamo listo."
+        }
       }
     ]
   },
@@ -139,37 +247,73 @@
         "id": "organizar-downloads",
         "pt": "Organizar meus Downloads",
         "en": "Organize my Downloads",
-        "es": "Organizar mis Descargas"
+        "es": "Organizar mis Descargas",
+        "icon": "folder-down",
+        "sum": {
+          "pt": "Separe instaladores, documentos e mídias em pastas.",
+          "en": "Sort installers, documents and media into folders.",
+          "es": "Separa instaladores, documentos y archivos multimedia en carpetas."
+        }
       },
       {
         "id": "achar-arquivo",
         "pt": "Encontrar um arquivo perdido",
         "en": "Find a lost file",
-        "es": "Encontrar un archivo perdido"
+        "es": "Encontrar un archivo perdido",
+        "icon": "file-search",
+        "sum": {
+          "pt": "Diga o que lembra do arquivo e veja onde ele está.",
+          "en": "Tell it what you remember about the file and see where it is.",
+          "es": "Di lo que recuerdas del archivo y mira dónde está."
+        }
       },
       {
         "id": "posso-apagar",
         "pt": "Posso apagar esta pasta?",
         "en": "Can I delete this folder?",
-        "es": "¿Puedo borrar esta carpeta?"
+        "es": "¿Puedo borrar esta carpeta?",
+        "icon": "folder-search",
+        "sum": {
+          "pt": "Descubra o que é uma pasta, quanto ocupa e se é seguro apagar.",
+          "en": "Find out what a folder is, how much space it takes and whether it's safe to delete.",
+          "es": "Descubre qué es una carpeta, cuánto ocupa y si es seguro borrarla."
+        }
       },
       {
         "id": "liberar-espaco",
         "pt": "Liberar espaço nas minhas pastas",
         "en": "Free up space in my folders",
-        "es": "Liberar espacio en mis carpetas"
+        "es": "Liberar espacio en mis carpetas",
+        "icon": "hard-drive",
+        "sum": {
+          "pt": "Ache os arquivos grandes e os instaladores esquecidos nas suas pastas.",
+          "en": "Find the big files and forgotten installers in your folders.",
+          "es": "Encuentra los archivos grandes y los instaladores olvidados en tus carpetas."
+        }
       },
       {
         "id": "duplicados",
         "pt": "Encontrar arquivos duplicados",
         "en": "Find duplicate files",
-        "es": "Encontrar archivos duplicados"
+        "es": "Encontrar archivos duplicados",
+        "icon": "copy",
+        "sum": {
+          "pt": "Ache cópias repetidas de fotos, vídeos e documentos.",
+          "en": "Find repeated copies of photos, videos and documents.",
+          "es": "Encuentra copias repetidas de fotos, videos y documentos."
+        }
       },
       {
         "id": "organizar-documentos",
         "pt": "Organizar meus documentos",
         "en": "Organize my documents",
-        "es": "Organizar mis documentos"
+        "es": "Organizar mis documentos",
+        "icon": "folder-tree",
+        "sum": {
+          "pt": "Separe contas, contratos, comprovantes e documentos pessoais em pastas.",
+          "en": "Sort bills, contracts, receipts and personal documents into folders.",
+          "es": "Separa cuentas, contratos, comprobantes y documentos personales en carpetas."
+        }
       }
     ]
   },
@@ -185,43 +329,85 @@
         "id": "checar-noticia",
         "pt": "Conferir se uma notícia é verdadeira",
         "en": "Check if a news story is true",
-        "es": "Verificar si una noticia es verdadera"
+        "es": "Verificar si una noticia es verdadera",
+        "icon": "search-check",
+        "sum": {
+          "pt": "Cole a notícia ou o link e veja o que fontes confiáveis dizem.",
+          "en": "Paste the story or the link and see what reliable sources say.",
+          "es": "Pega la noticia o el enlace y mira qué dicen las fuentes confiables."
+        }
       },
       {
         "id": "loja-confiavel",
         "pt": "Esta loja é confiável?",
         "en": "Can I trust this store?",
-        "es": "¿Esta tienda es confiable?"
+        "es": "¿Esta tienda es confiable?",
+        "icon": "store",
+        "sum": {
+          "pt": "Antes de pagar, veja o que dizem da loja e os sinais de golpe.",
+          "en": "Before you pay, see what people say about the store and the signs of a scam.",
+          "es": "Antes de pagar, mira qué dicen de la tienda y las señales de estafa."
+        }
       },
       {
         "id": "privacidade-windows",
         "pt": "Menos rastreamento no Windows",
         "en": "Less tracking in Windows",
-        "es": "Menos rastreo en Windows"
+        "es": "Menos rastreo en Windows",
+        "icon": "eye-off",
+        "sum": {
+          "pt": "Desligue a coleta de dados e os anúncios do Windows. Dá para desfazer.",
+          "en": "Turn off Windows data collection and ads. It can be undone.",
+          "es": "Desactiva la recopilación de datos y los anuncios de Windows. Se puede deshacer."
+        }
       },
       {
         "id": "checkup-seguranca",
         "pt": "Check-up de segurança do PC",
         "en": "PC security checkup",
-        "es": "Chequeo de seguridad de la PC"
+        "es": "Chequeo de seguridad de la PC",
+        "icon": "shield-check",
+        "sum": {
+          "pt": "Antivírus, firewall, programas suspeitos e pontos fracos, em ordem de gravidade.",
+          "en": "Antivirus, firewall, suspicious programs and weak spots, in order of severity.",
+          "es": "Antivirus, firewall, programas sospechosos y puntos débiles, en orden de gravedad."
+        }
       },
       {
         "id": "golpe",
         "pt": "Verificar se uma mensagem é golpe",
         "en": "Check if a message is a scam",
-        "es": "Revisar si un mensaje es una estafa"
+        "es": "Revisar si un mensaje es una estafa",
+        "icon": "shield-alert",
+        "sum": {
+          "pt": "Cole a mensagem e saiba se é seguro responder ou clicar.",
+          "en": "Paste the message and find out if it's safe to reply or click.",
+          "es": "Pega el mensaje y sabrás si es seguro responder o hacer clic."
+        }
       },
       {
         "id": "senha-vazada",
         "pt": "Ver se minhas senhas vazaram",
         "en": "See if my passwords leaked",
-        "es": "Ver si mis contraseñas se filtraron"
+        "es": "Ver si mis contraseñas se filtraron",
+        "icon": "key-round",
+        "sum": {
+          "pt": "Confira se uma senha aparece em vazamentos, sem ela sair do seu PC.",
+          "en": "Check if a password shows up in data leaks, without it leaving your PC.",
+          "es": "Revisa si una contraseña aparece en filtraciones, sin que salga de tu PC."
+        }
       },
       {
         "id": "conferir-link",
         "pt": "Conferir um link antes de clicar",
         "en": "Check a link before clicking",
-        "es": "Revisar un enlace antes de hacer clic"
+        "es": "Revisar un enlace antes de hacer clic",
+        "icon": "link",
+        "sum": {
+          "pt": "Saiba se um link é de confiança sem abrir a página.",
+          "en": "Find out if a link can be trusted without opening the page.",
+          "es": "Averigua si un enlace es de confianza sin abrir la página."
+        }
       }
     ]
   },
@@ -237,19 +423,37 @@
         "id": "despesas",
         "pt": "Organizar minhas despesas",
         "en": "Organize my expenses",
-        "es": "Organizar mis gastos"
+        "es": "Organizar mis gastos",
+        "icon": "wallet",
+        "sum": {
+          "pt": "Transforme extratos e faturas num resumo de para onde vai seu dinheiro.",
+          "en": "Turn bank statements and card bills into a summary of where your money goes.",
+          "es": "Convierte estados de cuenta y facturas en un resumen de a dónde va tu dinero."
+        }
       },
       {
         "id": "boleto-verdadeiro",
         "pt": "Este boleto é verdadeiro?",
         "en": "Is this boleto real?",
-        "es": "¿Este boleto es verdadero?"
+        "es": "¿Este boleto es verdadero?",
+        "icon": "receipt",
+        "sum": {
+          "pt": "Antes de pagar, confira quem recebe o dinheiro e os sinais de boleto falso.",
+          "en": "Before paying a boleto (Brazilian bank slip), check who gets the money and the signs of a fake.",
+          "es": "Antes de pagar un boleto (comprobante de pago bancario de Brasil), revisa quién recibe el dinero y las señales de boleto falso."
+        }
       },
       {
         "id": "assinaturas",
         "pt": "Assinaturas que estou pagando",
         "en": "Subscriptions I'm paying for",
-        "es": "Suscripciones que estoy pagando"
+        "es": "Suscripciones que estoy pagando",
+        "icon": "repeat",
+        "sum": {
+          "pt": "Ache nos extratos as cobranças que se repetem todo mês e quanto elas somam.",
+          "en": "Find the charges that repeat every month in your statements and how much they add up to.",
+          "es": "Encuentra en tus estados de cuenta los cobros que se repiten cada mes y cuánto suman."
+        }
       }
     ]
   },
@@ -265,25 +469,49 @@
         "id": "resumir-pagina",
         "pt": "Resumir uma página",
         "en": "Summarize a page",
-        "es": "Resumir una página"
+        "es": "Resumir una página",
+        "icon": "newspaper",
+        "sum": {
+          "pt": "Cole um link e receba o essencial em poucas linhas.",
+          "en": "Paste a link and get the gist in a few lines.",
+          "es": "Pega un enlace y recibe lo esencial en pocas líneas."
+        }
       },
       {
         "id": "resumir-video",
         "pt": "Resumir um vídeo do YouTube",
         "en": "Summarize a YouTube video",
-        "es": "Resumir un video de YouTube"
+        "es": "Resumir un video de YouTube",
+        "icon": "circle-play",
+        "sum": {
+          "pt": "Cole o link e saiba o que o vídeo diz sem assistir inteiro.",
+          "en": "Paste the link and learn what the video says without watching all of it.",
+          "es": "Pega el enlace y entérate de lo que dice el video sin verlo completo."
+        }
       },
       {
         "id": "analisar-planilha",
         "pt": "Analisar uma planilha",
         "en": "Analyze a spreadsheet",
-        "es": "Analizar una hoja de cálculo"
+        "es": "Analizar una hoja de cálculo",
+        "icon": "table",
+        "sum": {
+          "pt": "Entenda os números de uma planilha sem saber fórmulas.",
+          "en": "Understand the numbers in a spreadsheet without knowing formulas.",
+          "es": "Entiende los números de una hoja de cálculo sin saber fórmulas."
+        }
       },
       {
         "id": "curriculo",
         "pt": "Melhorar meu currículo",
         "en": "Improve my résumé",
-        "es": "Mejorar mi currículum"
+        "es": "Mejorar mi currículum",
+        "icon": "file-user",
+        "sum": {
+          "pt": "Receba sugestões concretas para o currículo, e para uma vaga se quiser.",
+          "en": "Get concrete suggestions for your résumé, and for a job posting if you like.",
+          "es": "Recibe sugerencias concretas para tu currículum, y para una vacante si quieres."
+        }
       }
     ]
   },
@@ -299,49 +527,97 @@
         "id": "previsao-tempo",
         "pt": "Previsão do tempo",
         "en": "Weather forecast",
-        "es": "Pronóstico del tiempo"
+        "es": "Pronóstico del tiempo",
+        "icon": "cloud-sun",
+        "sum": {
+          "pt": "Chuva e temperatura dos próximos dias em qualquer cidade.",
+          "en": "Rain and temperature for the next few days in any city.",
+          "es": "Lluvia y temperatura de los próximos días en cualquier ciudad."
+        }
       },
       {
         "id": "o-que-cozinhar",
         "pt": "O que cozinhar com o que tenho",
         "en": "What to cook with what I have",
-        "es": "Qué cocinar con lo que tengo"
+        "es": "Qué cocinar con lo que tengo",
+        "icon": "chef-hat",
+        "sum": {
+          "pt": "Diga o que há em casa e receba receitas de verdade, com o que falta comprar.",
+          "en": "Tell it what you have at home and get real recipes, with what's missing to buy.",
+          "es": "Di lo que hay en casa y recibe recetas de verdad, con lo que falta comprar."
+        }
       },
       {
         "id": "atividade-ar-livre",
         "pt": "Dá para fazer atividade ao ar livre?",
         "en": "Good day for an outdoor activity?",
-        "es": "¿Se puede hacer actividad al aire libre?"
+        "es": "¿Se puede hacer actividad al aire libre?",
+        "icon": "sun",
+        "sum": {
+          "pt": "Chuva, calor, sol forte e qualidade do ar, com o melhor horário para sair.",
+          "en": "Rain, heat, strong sun and air quality, with the best time to go out.",
+          "es": "Lluvia, calor, sol fuerte y calidad del aire, con el mejor horario para salir."
+        }
       },
       {
         "id": "backup-fotos",
         "pt": "Fazer backup das minhas fotos",
         "en": "Back up my photos",
-        "es": "Hacer una copia de seguridad de mis fotos"
+        "es": "Hacer una copia de seguridad de mis fotos",
+        "icon": "images",
+        "sum": {
+          "pt": "Copie suas fotos para um HD externo, pen drive ou pasta da nuvem.",
+          "en": "Copy your photos to an external drive, USB stick or cloud folder.",
+          "es": "Copia tus fotos a un disco duro externo, una memoria USB o una carpeta de la nube."
+        }
       },
       {
         "id": "contas-casa",
         "pt": "Lembrar das contas da casa",
         "en": "Remember the household bills",
-        "es": "Recordar las cuentas de la casa"
+        "es": "Recordar las cuentas de la casa",
+        "icon": "calendar-clock",
+        "sum": {
+          "pt": "Crie lembretes para cada conta antes do vencimento.",
+          "en": "Create reminders for each bill before it's due.",
+          "es": "Crea recordatorios para cada cuenta antes de que venza."
+        }
       },
       {
         "id": "entender-contrato",
         "pt": "Entender um contrato",
         "en": "Understand a contract",
-        "es": "Entender un contrato"
+        "es": "Entender un contrato",
+        "icon": "file-text",
+        "sum": {
+          "pt": "O que você está assinando, em linguagem simples: prazos, multas, renovação e cancelamento.",
+          "en": "What you're signing, in plain language: deadlines, penalties, renewal and cancellation.",
+          "es": "Lo que estás firmando, en lenguaje sencillo: plazos, multas, renovación y cancelación."
+        }
       },
       {
         "id": "lembrar-ipva",
         "pt": "Lembrar de IPVA, CNH e licenciamento",
         "en": "Remember car tax, license and registration (Brazil)",
-        "es": "Recordar IPVA, licencia de conducir y licenciamiento"
+        "es": "Recordar IPVA, licencia de conducir y licenciamiento",
+        "icon": "car",
+        "sum": {
+          "pt": "As datas do seu estado viram lembretes no calendário, todo ano.",
+          "en": "Your Brazilian state's dates for vehicle tax (IPVA) and registration become calendar reminders, every year.",
+          "es": "Las fechas de tu estado se vuelven recordatorios en el calendario, cada año (Brasil)."
+        }
       },
       {
         "id": "alerta-temporal",
         "pt": "Alerta de temporal",
         "en": "Storm alert",
-        "es": "Alerta de tormenta"
+        "es": "Alerta de tormenta",
+        "icon": "cloud-lightning",
+        "sum": {
+          "pt": "Chuva forte e ventania nas próximas horas, hora a hora.",
+          "en": "Heavy rain and strong winds in the next few hours, hour by hour.",
+          "es": "Lluvia fuerte y vientos intensos en las próximas horas, hora por hora."
+        }
       }
     ]
   },
@@ -357,19 +633,37 @@
         "id": "roteiro-passeio",
         "pt": "Montar um roteiro de passeio",
         "en": "Plan a sightseeing itinerary",
-        "es": "Armar un itinerario de paseo"
+        "es": "Armar un itinerario de paseo",
+        "icon": "map-pinned",
+        "sum": {
+          "pt": "O que fazer em uma cidade, dia por dia, de acordo com a previsão do tempo.",
+          "en": "What to do in a city, day by day, based on the weather forecast.",
+          "es": "Qué hacer en una ciudad, día por día, según el pronóstico del tiempo."
+        }
       },
       {
         "id": "mala-viagem",
         "pt": "O que levar na mala",
         "en": "What to pack",
-        "es": "Qué llevar en la maleta"
+        "es": "Qué llevar en la maleta",
+        "icon": "luggage",
+        "sum": {
+          "pt": "A lista da mala feita com a previsão do tempo do destino.",
+          "en": "Your packing list, made with the destination's weather forecast.",
+          "es": "La lista de la maleta hecha con el pronóstico del tiempo del destino."
+        }
       },
       {
         "id": "viagem-documentos",
         "pt": "Preparar documentos para uma viagem",
         "en": "Get documents ready for a trip",
-        "es": "Preparar los documentos para un viaje"
+        "es": "Preparar los documentos para un viaje",
+        "icon": "plane",
+        "sum": {
+          "pt": "Saiba quais documentos, vistos e vacinas você precisa.",
+          "en": "Find out which documents, visas and vaccines you need.",
+          "es": "Averigua qué documentos, visas y vacunas necesitas."
+        }
       }
     ]
   },
@@ -385,13 +679,25 @@
         "id": "vale-a-pena-comprar",
         "pt": "Vale a pena comprar?",
         "en": "Is it worth buying?",
-        "es": "¿Vale la pena comprarlo?"
+        "es": "¿Vale la pena comprarlo?",
+        "icon": "shopping-cart",
+        "sum": {
+          "pt": "Pontos fortes, defeitos que se repetem e a faixa de preço de um produto.",
+          "en": "Strengths, recurring defects and the price range of a product.",
+          "es": "Puntos fuertes, defectos que se repiten y el rango de precio de un producto."
+        }
       },
       {
         "id": "comparar-precos",
         "pt": "Comparar preços",
         "en": "Compare prices",
-        "es": "Comparar precios"
+        "es": "Comparar precios",
+        "icon": "tag",
+        "sum": {
+          "pt": "Encontre o menor preço de um produto em lojas conhecidas.",
+          "en": "Find the lowest price for a product at well-known stores.",
+          "es": "Encuentra el precio más bajo de un producto en tiendas conocidas."
+        }
       }
     ]
   }

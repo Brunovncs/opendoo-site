@@ -1,0 +1,14 @@
+---
+import { icons } from "../lib/icons";
+
+interface Props {
+  name: string;
+  size?: number;
+  stroke?: number;
+  class?: string;
+}
+
+const { name, size = 20, stroke = 1.75, class: className } = Astro.props;
+---
+
+<svg class:list={["i", className]} width={size} height={size} viewBox="0 0 24 24" style={`stroke-width:${stroke}`} set:html={icons[name] ?? ""} />
