@@ -1,0 +1,199 @@
+---
+import "@fontsource-variable/geist";
+import "../../admin/admin.css";
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Admin · OpenDoo</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="theme-color" content="#161616" />
+  </head>
+  <body>
+    <main class="admin">
+      <!--
+        Private: a passkey signs in (worker/admin.ts). The numbers are anonymous page events and
+        crawler hits in D1 (migrations/). Portuguese only, like the person it is for.
+      -->
+      <header class="admin-top">
+        <div>
+          <h1>Quem usa o OpenDoo</h1>
+          <p class="admin-sub" id="admin-range"></p>
+        </div>
+        <div class="admin-controls" id="admin-controls" hidden>
+          <div class="seg" role="group" aria-label="Período">
+            <button type="button" data-days="1">24 h</button>
+            <button type="button" data-days="7">7 dias</button>
+            <button type="button" data-days="30">30 dias</button>
+            <button type="button" data-days="90">90 dias</button>
+            <button type="button" data-days="365">1 ano</button>
+          </div>
+          <button class="btn btn-ghost" type="button" id="admin-reload">Atualizar</button>
+        </div>
+      </header>
+
+      <section class="admin-gate" id="admin-gate" hidden>
+        <h2 id="gate-title">Entrar</h2>
+        <p id="gate-text"></p>
+        <form class="admin-token" id="setup-form" hidden>
+          <label for="setup-token">ADMIN_SETUP_TOKEN</label>
+          <div>
+            <input id="setup-token" type="password" autocomplete="off" spellcheck="false" required />
+            <button class="btn btn-primary" type="submit">Criar passkey</button>
+          </div>
+        </form>
+        <button class="btn btn-primary" type="button" id="login-btn" hidden>Entrar com passkey</button>
+        <p class="gate-msg" id="gate-msg" role="status"></p>
+      </section>
+
+      <div id="admin-body" hidden>
+        <section class="card live" id="live" aria-label="Agora"></section>
+        <section class="tiles" id="tiles" aria-label="Resumo"></section>
+        <section class="card signals" id="signals" aria-label="Pra olhar"></section>
+
+        <h2 class="admin-part">O app</h2>
+        <p class="admin-sub">Sinal diário anônimo de cada instalação (um id aleatório) e os relatos enviados pelo app.</p>
+        <section class="tiles" id="app-tiles" aria-label="Resumo do app"></section>
+
+        <div class="grid-2">
+          <section class="card">
+            <h2>Instalações no período</h2>
+            <div class="legend" id="app-timeline-legend"></div>
+            <div class="chart" id="app-timeline"></div>
+          </section>
+          <section class="card">
+            <h2>Quem volta</h2>
+            <p class="card-sub">Por semana da primeira abertura: quantos usaram de novo em cada semana seguinte.</p>
+            <div class="table-wrap" id="app-cohorts"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <h2>Relatos</h2>
+          <div class="reports" id="app-reports"></div>
+        </section>
+
+        <div class="grid-2">
+          <section class="card">
+            <h2>Falhas</h2>
+            <p class="card-sub">Ações que falharam, pela causa.</p>
+            <div class="table-wrap" id="app-failures"></div>
+          </section>
+          <section class="card">
+            <h2>Países</h2>
+            <div class="table-wrap" id="app-countries"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <h2>Instalações</h2>
+          <div class="grid-4">
+            <div class="table-wrap" id="app-versions"></div>
+            <div class="table-wrap" id="app-langs"></div>
+            <div class="table-wrap" id="app-systems"></div>
+          </div>
+        </section>
+
+        <h2 class="admin-part">O site</h2>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>De onde vêm</h2>
+            <div class="seg" role="group" aria-label="Agrupar por" id="place-mode">
+              <button type="button" data-mode="country" aria-pressed="true">Por país</button>
+              <button type="button" data-mode="city" aria-pressed="false">Por cidade</button>
+            </div>
+          </div>
+          <div class="map" id="map"></div>
+          <div class="table-wrap" id="places"></div>
+        </section>
+
+        <div class="grid-2">
+          <section class="card">
+            <h2>Visitantes no período</h2>
+            <div class="legend" id="timeline-legend"></div>
+            <div class="chart" id="timeline"></div>
+          </section>
+          <section class="card">
+            <h2>Hora do dia</h2>
+            <p class="card-sub">Visitantes por hora, no horário de Brasília.</p>
+            <div class="chart" id="hours"></div>
+          </section>
+        </div>
+
+        <div class="grid-2">
+          <section class="card">
+            <h2>Origens</h2>
+            <p class="card-sub">Primeira página de cada visitante no período. "Baixaram" clicou para baixar o instalador.</p>
+            <div class="table-wrap" id="sources"></div>
+          </section>
+          <section class="card">
+            <h2>Sites que mandaram gente</h2>
+            <div class="table-wrap" id="referrers"></div>
+            <h2 class="h2-gap">Campanhas (utm)</h2>
+            <div class="table-wrap" id="campaigns"></div>
+          </section>
+        </div>
+
+        <div class="grid-2">
+          <section class="card">
+            <h2>Por onde entraram</h2>
+            <div class="table-wrap" id="landing"></div>
+          </section>
+          <section class="card">
+            <h2>Páginas</h2>
+            <p class="card-sub">Tempo e rolagem são a média de quem saiu da página.</p>
+            <div class="table-wrap" id="pages"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <h2>Cliques</h2>
+          <div class="table-wrap" id="clicks"></div>
+        </section>
+
+        <section class="card">
+          <h2>Quem visita</h2>
+          <div class="grid-4">
+            <div class="table-wrap" id="systems"></div>
+            <div class="table-wrap" id="devices"></div>
+            <div class="table-wrap" id="browsers"></div>
+            <div class="table-wrap" id="langs"></div>
+          </div>
+        </section>
+
+        <div class="grid-2">
+          <section class="card">
+            <h2>Robôs e assistentes</h2>
+            <p class="card-sub">Buscadores e IAs que leram o site.</p>
+            <div class="table-wrap" id="bots"></div>
+          </section>
+          <section class="card">
+            <h2>O que os robôs leram</h2>
+            <div class="table-wrap" id="bot-pages"></div>
+          </section>
+        </div>
+
+        <details class="card recent">
+          <summary>Últimos acessos</summary>
+          <div class="table-wrap" id="recent"></div>
+        </details>
+
+        <footer class="admin-foot">
+          <button class="btn btn-ghost" type="button" id="add-passkey">Adicionar outra passkey</button>
+          <button class="btn btn-ghost" type="button" id="logout">Sair</button>
+          <span class="gate-msg" id="foot-msg" role="status"></span>
+        </footer>
+      </div>
+      <div class="chart-tip" id="chart-tip" role="tooltip" hidden></div>
+    </main>
+    <script>
+      import "../../admin/admin";
+    </script>
+  </body>
+</html>

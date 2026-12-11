@@ -36,7 +36,12 @@ const others = Object.fromEntries(langs.filter((l) => l !== "en").map((l) => [l,
                 }
               }
             }
-            if (pick && others[pick]) location.replace(others[pick] + location.search + location.hash);
+            if (pick && others[pick]) {
+              document.documentElement.dataset.leaving = "1";
+              // The next page would see "/" as its referrer: keep the real one for the statistics (src/lib/track.ts).
+              sessionStorage.setItem("referrer", document.referrer);
+              location.replace(others[pick] + location.search + location.hash);
+            }
           } catch {}
         </script>
       )
@@ -60,5 +65,9 @@ const others = Object.fromEntries(langs.filter((l) => l !== "en").map((l) => [l,
   </head>
   <body>
     <slot />
+    <script>
+      import { startTracking } from "../lib/track";
+      startTracking();
+    </script>
   </body>
 </html>

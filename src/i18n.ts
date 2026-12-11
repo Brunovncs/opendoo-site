@@ -83,7 +83,7 @@ const en = {
     apiKey: "API key",
   },
   privacy: {
-    statement: "No server. No account. No telemetry. We have nowhere to keep your data, and we don't want it.",
+    statement: "No server. No account. We have nowhere to keep your data, and we don't want it.",
     facts: [
       ["Keys in the Windows vault", "In Credential Manager. Not in a .txt on your desktop."],
       ["Your password never reaches the AI", "Only 5 characters of a code derived from it go to Have I Been Pwned. The password stays with you."],
@@ -174,7 +174,7 @@ const pt: Texts = {
     apiKey: "Chave de API",
   },
   privacy: {
-    statement: "Sem servidor. Sem conta. Sem telemetria. Não temos onde guardar os seus dados, nem queremos.",
+    statement: "Sem servidor. Sem conta. Não temos onde guardar os seus dados, nem queremos.",
     facts: [
       ["Chaves no cofre do Windows", "No Gerenciador de Credenciais. Não num .txt na área de trabalho."],
       ["Sua senha não vai para a IA", "Só 5 caracteres de um código tirado dela vão ao Have I Been Pwned. A senha fica com você."],
@@ -263,7 +263,7 @@ const es: Texts = {
     apiKey: "Clave de API",
   },
   privacy: {
-    statement: "Sin servidor. Sin cuenta. Sin telemetría. No tenemos dónde guardar tus datos, ni los queremos.",
+    statement: "Sin servidor. Sin cuenta. No tenemos dónde guardar tus datos, ni los queremos.",
     facts: [
       ["Claves en la bóveda de Windows", "En el Administrador de credenciales. No en un .txt en el escritorio."],
       ["Tu contraseña no llega a la IA", "Solo 5 caracteres de un código sacado de ella van a Have I Been Pwned. La contraseña se queda contigo."],
@@ -353,7 +353,7 @@ const fr: Texts = {
     apiKey: "Clé d'API",
   },
   privacy: {
-    statement: "Pas de serveur. Pas de compte. Pas de télémétrie. Nous n'avons nulle part où garder vos données, et nous n'en voulons pas.",
+    statement: "Pas de serveur. Pas de compte. Nous n'avons nulle part où garder vos données, et nous n'en voulons pas.",
     facts: [
       ["Clés dans le coffre de Windows", "Dans le Gestionnaire d'identification. Pas dans un .txt sur le Bureau."],
       ["Votre mot de passe ne va pas à l'IA", "Seuls 5 caractères d'un code tiré de lui partent vers Have I Been Pwned. Le mot de passe reste chez vous."],
@@ -442,7 +442,7 @@ const zh: Texts = {
     apiKey: "API 密钥",
   },
   privacy: {
-    statement: "没有服务器。没有账号。没有遥测。我们没地方存你的数据，也不想要。",
+    statement: "没有服务器。没有账号。我们没地方存你的数据，也不想要。",
     facts: [
       ["密钥存在 Windows 保险库", "存在凭据管理器里。不在桌面上的某个 .txt 里。"],
       ["你的密码不会发给 AI", "只有从密码算出的代码的 5 个字符会发给 Have I Been Pwned。密码本身留在你这里。"],
@@ -531,7 +531,7 @@ const ja: Texts = {
     apiKey: "APIキー",
   },
   privacy: {
-    statement: "サーバーなし。アカウントなし。テレメトリーなし。あなたのデータを置く場所はありませんし、欲しくもありません。",
+    statement: "サーバーなし。アカウントなし。あなたのデータを置く場所はありませんし、欲しくもありません。",
     facts: [
       ["キーはWindowsの金庫に", "資格情報マネージャーに保存します。デスクトップの.txtではありません。"],
       ["パスワードはAIに送られません", "パスワードから計算したコードの5文字だけがHave I Been Pwnedに送られます。パスワード自体は手元に残ります。"],

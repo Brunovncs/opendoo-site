@@ -1,9 +1,21 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "opendoo",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-11",
   "assets": {
     "directory": "./dist",
-    "html_handling": "auto-trailing-slash"
-  }
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    // The worker sees pages and files (crawler hits, /api); the hashed bundles under /_astro go straight out.
+    "run_worker_first": ["/*", "!/_astro/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "opendoo-site",
+      "database_id": "5d2cfc1c-d1f3-4a62-9828-4e6c4487b7d5",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
