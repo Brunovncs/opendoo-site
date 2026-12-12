@@ -1,0 +1,114 @@
+---
+import { actionPath, cjk, collectionPath, langs, texts, type Lang } from "../i18n";
+import Base from "../layouts/Base.astro";
+import { actionsIn } from "../lib/actions";
+import { latestRelease } from "../lib/release";
+import Icon from "./Icon.astro";
+import InstallGuide from "./InstallGuide.astro";
+import SiteFooter from "./SiteFooter.astro";
+import SiteHeader from "./SiteHeader.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+// A collection shared from the app: the list is in the "#" (base64url JSON {name, actions}), so it never reaches the
+// server. Every action of the language is in the page, hidden; the script shows the ones in the link, in its order.
+const { lang } = Astro.props;
+const t = texts[lang];
+const c = t.collection;
+const release = await latestRelease();
+const alternates = Object.fromEntries(langs.map((l) => [l, collectionPath(l)]));
+const windows = "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z";
+---
+
+<Base lang={lang} title={`${c.title} · OpenDoo`} description={c.kicker} alternates={alternates} noindex>
+  <SiteHeader lang={lang} download={release.download} alternates={alternates} solid />
+  <main class="wrap page" data-collection data-one={c.one} data-many={c.many} data-untitled={c.untitled} data-name-note={`${c.nameNote}${cjk(lang) ? "" : " "}`} data-copied={c.copied}>
+    <div class="shared">
+      <p class="lead">{c.kicker}</p>
+      <h1 class="shared-name" data-name hidden></h1>
+      <p class="page-note" data-count hidden></p>
+      <p class="lead" data-invalid hidden>{c.invalid}</p>
+    </div>
+    <ul class="shared-list" data-list>
+      {actionsIn(lang).map((a) => (
+        <li data-id={a.id} hidden>
+          <span class="page-icon"><Icon name={a.icon} size={20} /></span>
+          <a href={actionPath(lang, a.id)}>{a.name}<span>{a.summary}</span></a>
+        </li>
+      ))}
+    </ul>
+    <ol class="shared-steps">
+      <li>
+        <span class="num" aria-hidden="true">1</span>
+        <span>{c.step1}</span>
+        <a class="key sig k-md" href={release.download}>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={windows}></path></svg>
+          {c.install}
+        </a>
+      </li>
+      <li data-step2 hidden>
+        <span class="num" aria-hidden="true">2</span>
+        <span>{c.step2}</span>
+        <button class="key sec k-md" type="button" data-copy>{c.copy}</button>
+      </li>
+    </ol>
+    <InstallGuide lang={lang} />
+    <p class="page-note">{c.note}</p>
+  </main>
+  <SiteFooter lang={lang} alternates={alternates} />
+</Base>
+
+<script>
+  const page = document.querySelector<HTMLElement>("[data-collection]");
+  const show = (selector: string) => page?.querySelector<HTMLElement>(selector)?.removeAttribute("hidden");
+
+  function read(fragment: string): { name: string; ids: string[] } | null {
+    if (!/^[A-Za-z0-9_-]+$/.test(fragment)) return null;
+    try {
+      const code = fragment.replace(/-/g, "+").replace(/_/g, "/");
+      const bytes = Uint8Array.from(atob(code.padEnd(Math.ceil(code.length / 4) * 4, "=")), (ch) => ch.charCodeAt(0));
+      const data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)) as { name?: unknown; actions?: unknown };
+      const ids = Array.isArray(data.actions) ? [...new Set(data.actions.map(String))] : [];
+      return { name: typeof data.name === "string" ? data.name.trim().slice(0, 60) : "", ids };
+    } catch {
+      return null;
+    }
+  }
+
+  function render() {
+    if (!page) return;
+    const list = page.querySelector<HTMLElement>("[data-list]");
+    for (const item of page.querySelectorAll<HTMLElement>("[data-id]")) item.hidden = true;
+    const shared = read(location.hash.slice(1));
+    const items = (shared?.ids ?? []).flatMap((id) => [...page.querySelectorAll<HTMLElement>("[data-id]")].filter((el) => el.dataset.id === id));
+    if (!shared || !items.length || !list) {
+      show("[data-invalid]");
+      return;
+    }
+    for (const item of items) {
+      list.append(item);
+      item.hidden = false;
+    }
+    const name = page.querySelector<HTMLElement>("[data-name]");
+    const count = page.querySelector<HTMLElement>("[data-count]");
+    // The name is text typed by whoever shared it: textContent only, and in quotes.
+    if (name) name.textContent = `“${shared.name || (page.dataset.untitled ?? "")}”`;
+    const total = (items.length === 1 ? page.dataset.one : page.dataset.many)?.replace("{n}", String(items.length)) ?? "";
+    if (count) count.textContent = shared.name ? `${page.dataset.nameNote ?? ""}${total}` : total;
+    show("[data-name]");
+    show("[data-count]");
+    show("[data-step2]");
+  }
+
+  page?.querySelector<HTMLButtonElement>("[data-copy]")?.addEventListener("click", async (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(location.href);
+      button.textContent = page.dataset.copied ?? button.textContent;
+    } catch {}
+  });
+  addEventListener("hashchange", render);
+  render();
+</script>

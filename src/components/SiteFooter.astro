@@ -1,0 +1,27 @@
+---
+import { helpPath, htmlLang, langName, langs, path, repoUrl, texts, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  alternates?: Partial<Record<Lang, string>>;
+}
+
+const { lang, alternates = path } = Astro.props;
+const t = texts[lang];
+---
+
+<footer class="wrap">
+  <div class="legal">
+    <span>{t.footer.license}</span>
+    <span>{t.footer.trademarks}</span>
+  </div>
+  <nav aria-label="Footer">
+    <a href={helpPath(lang)}>{t.help.nav}</a>
+    <a href={repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href={t.footer.newsUrl} target="_blank" rel="noopener noreferrer">{t.footer.news}</a>
+    <a href={`${repoUrl}/issues/new/choose`} target="_blank" rel="noopener noreferrer">{t.footer.issue}</a>
+    {langs.map((l) => (
+      <a href={alternates[l] ?? path[l]} hreflang={htmlLang[l]} lang={htmlLang[l]} data-lang={l} aria-current={l === lang ? "page" : undefined}>{langName[l]}</a>
+    ))}
+  </nav>
+</footer>

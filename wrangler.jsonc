@@ -3,6 +3,13 @@
   "name": "opendoo",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-11",
+  // opendoo.app is the address; www and workers.dev redirect their pages there (worker/hosts.ts). workers.dev stays on:
+  // every installed app before the move posts to it.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "opendoo.app", "custom_domain": true },
+    { "pattern": "www.opendoo.app", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -10,6 +17,11 @@
     // The worker sees pages and files (crawler hits, /api); the hashed bundles under /_astro go straight out.
     "run_worker_first": ["/*", "!/_astro/*"]
   },
+  // Per network and Cloudflare location, for what the app sends (worker/app.ts). The ids must be unique in the account.
+  "ratelimits": [
+    { "name": "APP_PING_LIMIT", "namespace_id": "7301", "simple": { "limit": 10, "period": 60 } },
+    { "name": "APP_REPORT_LIMIT", "namespace_id": "7302", "simple": { "limit": 3, "period": 60 } }
+  ],
   "d1_databases": [
     {
       "binding": "DB",

@@ -1,4 +1,5 @@
 import { BOT_UA, context, isPageEvent, refHost, skipped, source, visitorId } from "./analytics";
+import { isOwnHost } from "./hosts";
 import { clientIp, type Env } from "./util";
 
 /**
@@ -42,11 +43,11 @@ const INSERT = `insert into events (${COLUMNS.join(", ")}) values (${COLUMNS.map
 export async function collect(request: Request, env: Env, ctx: ExecutionContext) {
   if (BOT_UA.test(request.headers.get("user-agent") ?? "") || skipped(request)) return done();
 
-  // Only this site's own pages send events.
+  // Only this site's own pages send events, from any of its addresses.
   const site = request.headers.get("sec-fetch-site");
   const origin = originHost(request.headers.get("origin"));
   const host = new URL(request.url).host;
-  if ((site && site !== "same-origin") || (origin && origin !== host)) return new Response(null, { status: 403 });
+  if ((site && site !== "same-origin") || (origin && origin !== host && !(isOwnHost(origin) && isOwnHost(host)))) return new Response(null, { status: 403 });
 
   if (tooMany(clientIp(request))) return done();
 

@@ -2,6 +2,7 @@ import { admin } from "./admin";
 import { botOf } from "./analytics";
 import { ping, report } from "./app";
 import { collect } from "./events";
+import { canonicalRedirect } from "./hosts";
 import type { Env } from "./util";
 
 /**
@@ -12,6 +13,8 @@ import type { Env } from "./util";
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const moved = canonicalRedirect(request.method, url);
+    if (moved) return Response.redirect(moved, 301);
     const path = url.pathname.replace(/\/$/, "");
     if (path === "/api/e") return request.method === "POST" ? collect(request, env, ctx) : new Response(null, { status: 405 });
     if (path === "/api/admin") return admin(request, env);
@@ -23,6 +26,8 @@ export default {
       });
     }
     if (url.pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
+    // @astrojs/sitemap writes sitemap-index.xml; crawlers that guess the usual name land there too.
+    if (path === "/sitemap.xml") return Response.redirect(new URL("/sitemap-index.xml", url).href, 301);
 
     const bot = botOf(request.headers.get("user-agent") ?? "");
     if (bot) {

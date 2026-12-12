@@ -1,0 +1,11 @@
+---
+import type { GetStaticPaths } from "astro";
+import Collection from "../../../components/Collection.astro";
+import { langs } from "../../../i18n";
+
+export const getStaticPaths = (() => langs.filter((lang) => lang !== "en").map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const { lang } = Astro.params as { lang: (typeof langs)[number] };
+---
+
+<Collection lang={lang} />

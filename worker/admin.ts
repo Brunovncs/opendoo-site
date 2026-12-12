@@ -35,7 +35,7 @@ const RANGES = new Set([1, 7, 30, 90, 365]);
 const no = (error: string, status = 400) => json({ error }, status);
 
 function relyingParty(env: Env) {
-  const origin = (env.ADMIN_ORIGIN ?? "https://opendoo.brunovncs.workers.dev").replace(/\/$/, "");
+  const origin = (env.ADMIN_ORIGIN ?? "https://opendoo.app").replace(/\/$/, "");
   return { origin, id: new URL(origin).hostname, name: "OpenDoo admin" };
 }
 

@@ -1,6 +1,9 @@
 export interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
+  /** Cloudflare's rate limiter (wrangler.jsonc `ratelimits`), keyed by the caller's network; kept outside the isolate. */
+  APP_PING_LIMIT: RateLimit;
+  APP_REPORT_LIMIT: RateLimit;
   /** Lets the first passkey be registered while none exists. Delete it afterwards. */
   ADMIN_SETUP_TOKEN?: string;
   /** The origin passkeys are bound to, for local testing only (http://localhost:8787). */

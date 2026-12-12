@@ -1,0 +1,112 @@
+---
+import type { GetStaticPaths } from "astro";
+import Icon from "../components/Icon.astro";
+import InstallGuide from "../components/InstallGuide.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { actionPath, helpPath, htmlLang, langs, path, texts, type Lang } from "../i18n";
+import Base from "../layouts/Base.astro";
+import { actionsIn, type SiteAction } from "../lib/actions";
+import { actionAlternates } from "../lib/alternates";
+import { helpFor } from "../lib/help";
+import { abs, ID, ld } from "../lib/seo";
+import { latestRelease } from "../lib/release";
+
+// One page per action and language, from the app's catalog (src/data/actions.json).
+export const getStaticPaths = (() =>
+  langs.flatMap((lang) =>
+    actionsIn(lang).map((action) => ({
+      params: { action: actionPath(lang, action.id).slice(1, -1) },
+      props: { lang, action },
+    })),
+  )) satisfies GetStaticPaths;
+
+interface Props {
+  lang: Lang;
+  action: SiteAction;
+}
+
+const { lang, action } = Astro.props;
+const t = texts[lang];
+const release = await latestRelease();
+const alternates = actionAlternates(action.id);
+const others = actionsIn(lang).filter((a) => a.category === action.category && a.id !== action.id);
+const answers = helpFor(lang, action.id);
+const url = abs(actionPath(lang, action.id));
+const graph = {
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": url,
+      url,
+      name: action.name,
+      description: action.summary,
+      inLanguage: htmlLang[lang],
+      isPartOf: { "@id": ID.website },
+      about: { "@id": ID.app },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "OpenDoo", item: abs(path[lang]) },
+        { "@type": "ListItem", position: 2, name: action.name, item: url },
+      ],
+    },
+  ],
+};
+const windows = "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z";
+---
+
+<Base lang={lang} title={`${action.name} · OpenDoo`} description={action.summary} alternates={alternates}>
+  <script type="application/ld+json" set:html={ld(graph)} />
+  <SiteHeader lang={lang} download={release.download} alternates={alternates} solid />
+  <main class="wrap page">
+    <a class="crumb" href={`${path[lang]}#actions`}><Icon name="arrow-left" size={16} />{t.page.all} · {action.categoryName}</a>
+    <div class="page-head">
+      <span class="page-icon"><Icon name={action.icon} size={28} /></span>
+      <div class="page-title">
+        <h1>{action.name}</h1>
+        <p class="lead">{action.summary}</p>
+      </div>
+    </div>
+    <div class="page-lists">
+      <section aria-labelledby="can">
+        <h2 id="can">{t.page.can}</h2>
+        <ul>{action.can.map((line) => <li><Icon name="check" size={16} stroke={2} class="yes" />{line}</li>)}</ul>
+      </section>
+      {action.never.length > 0 && (
+        <section aria-labelledby="never">
+          <h2 id="never">{t.page.never}</h2>
+          <ul>{action.never.map((line) => <li><Icon name="x" size={16} stroke={2} class="no" />{line}</li>)}</ul>
+        </section>
+      )}
+    </div>
+    <section class="page-text" aria-labelledby="how">
+      <h2 id="how">{t.page.how}</h2>
+      <p>{action.description}</p>
+    </section>
+    {answers.length > 0 && (
+      <section class="page-more" aria-labelledby="answers">
+        <h2 id="answers">{t.help.answers}</h2>
+        <ul class="help-related">{answers.map((q) => <li><a href={helpPath(lang, q.slug)}>{q.title}</a></li>)}</ul>
+      </section>
+    )}
+    <div class="page-cta">
+      <div><strong>{t.page.ctaTitle}</strong><span>{t.page.ctaSub}</span></div>
+      <a class="key sig k-md" href={release.download}>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={windows}></path></svg>
+        {t.hero.download}
+      </a>
+      <InstallGuide lang={lang} />
+    </div>
+    {others.length > 0 && (
+      <section class="page-more" aria-labelledby="more">
+        <h2 id="more">{t.page.more(action.categoryName)}</h2>
+        <ul>{others.map((a) => <li><a class="key sec k-md" href={actionPath(lang, a.id)}>{a.name}</a></li>)}</ul>
+      </section>
+    )}
+  </main>
+  <SiteFooter lang={lang} alternates={alternates} />
+</Base>

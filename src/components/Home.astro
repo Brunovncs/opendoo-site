@@ -1,11 +1,14 @@
 ---
+import { abs, author, ID, ld } from "../lib/seo";
 import Base from "../layouts/Base.astro";
-import categories from "../data/actions.json";
-import more from "../data/actions-more.json";
-import { cjk, htmlLang, langName, langs, path, repoUrl, texts, type Lang } from "../i18n";
+import { actionPath, helpPath, cjk, htmlLang, langs, path, repoUrl, texts, type Lang } from "../i18n";
+import { actionsIn } from "../lib/actions";
 import { brandLines } from "../lib/icons";
 import { latestRelease } from "../lib/release";
 import Icon from "./Icon.astro";
+import InstallGuide from "./InstallGuide.astro";
+import SiteFooter from "./SiteFooter.astro";
+import SiteHeader from "./SiteHeader.astro";
 
 interface Props {
   lang: Lang;
@@ -18,14 +21,8 @@ const release = await latestRelease();
 const check = "M5 12l5 5L20 7";
 const windows = "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z";
 
-// actions.json is generated from the app's catalog (en, pt, es); the site's other languages live in actions-more.json.
-const extra = (more as Record<string, Record<string, string[]>> as Record<string, Record<string, [string, string]>>)[lang];
-const all = categories.flatMap((c) =>
-  c.actions.map((a) => {
-    const [label, sum] = lang === "en" || lang === "pt" || lang === "es" ? [a[lang], a.sum[lang]] : (extra?.[a.id] ?? [a.en, a.sum.en]);
-    return { id: a.id, icon: a.icon, label, sum };
-  }),
-);
+// actions.json comes from the app's catalog (scripts/actions.mjs).
+const all = actionsIn(lang).map((a) => ({ id: a.id, icon: a.icon, label: a.name, sum: a.summary }));
 const byId = new Map(all.map((a) => [a.id, a]));
 const pick = (ids: string[]) => ids.flatMap((id) => byId.get(id) ?? []);
 const gap = cjk(lang) ? "" : " ";
@@ -35,7 +32,38 @@ const navNames = ["house", "store", "layout-bento", "history"];
 const github =
   "M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z";
 const perRow = Math.ceil(all.length / 3);
-const rows = [0, 1, 2].map((r) => all.slice(r * perRow, (r + 1) * perRow).map((a, i) => ({ label: a.label, sig: (i + r * 2) % 6 === 2 })));
+const rows = [0, 1, 2].map((r) => all.slice(r * perRow, (r + 1) * perRow).map((a, i) => ({ label: a.label, href: actionPath(lang, a.id), sig: (i + r * 2) % 6 === 2 })));
+
+const graph = {
+  "@graph": [
+    { "@type": "WebSite", "@id": ID.website, url: abs("/"), name: "OpenDoo", inLanguage: langs.map((l) => htmlLang[l]), publisher: { "@id": ID.author }, about: { "@id": ID.app } },
+    author,
+    {
+      "@type": "SoftwareApplication",
+      "@id": ID.app,
+      name: "OpenDoo",
+      description: t.description,
+      url: abs(path[lang]),
+      image: abs("/og.png"),
+      author: { "@id": ID.author },
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Windows 10, Windows 11",
+      inLanguage: langs.map((l) => htmlLang[l]),
+      license: "https://opensource.org/licenses/MIT",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      downloadUrl: release.download,
+      ...(release.version && { softwareVersion: release.version }),
+      sameAs: repoUrl,
+    },
+  ],
+};
+
+const faq = {
+  "@type": "FAQPage",
+  inLanguage: htmlLang[lang],
+  mainEntity: t.faq.items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
 
 const agents = ["ChatGPT", "Gemini", "Claude", "GitHub Copilot", "Cursor", "OpenCode", "LM Studio", "Ollama", "OpenRouter", t.ai.apiKey];
 
@@ -61,33 +89,10 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
 ---
 
 <Base lang={lang}>
+  <script type="application/ld+json" set:html={ld(graph)} />
+  <script type="application/ld+json" set:html={ld(faq)} />
   <div class="progress" aria-hidden="true"></div>
-  <header class="top">
-    <div class="wrap top-in">
-      <a href={path[lang]} aria-label={t.home}><img src="/logo.png" alt="OpenDoo" width="150" height="40" /></a>
-      <nav aria-label="Main">
-        <a class="navl" href={repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
-        <details class="lang-menu">
-          <summary aria-label={`${t.language}: ${langName[lang]}`}>
-            <Icon name="globe" size={16} />
-            <span class="lang-now">{langName[lang]}</span>
-            <Icon name="chevron-down" size={14} class="chev" />
-          </summary>
-          <ul>
-            {langs.map((l) => (
-              <li>
-                <a href={path[l]} hreflang={htmlLang[l]} lang={htmlLang[l]} data-lang={l} aria-current={l === lang ? "page" : undefined}>
-                  {langName[l]}
-                  {l === lang && <Icon name="check" size={14} stroke={2} />}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
-        <a class="key sig k-sm" href={release.download}>{t.download}</a>
-      </nav>
-    </div>
-  </header>
+  <SiteHeader lang={lang} download={release.download} />
 
   <main>
     <section class="hero scene" data-scene="out">
@@ -122,7 +127,7 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
             <li><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={check}></path></svg>{c}</li>
           ))}
         </ul>
-        {t.cta.appLang && <p class="app-lang">{t.cta.appLang}</p>}
+        <InstallGuide lang={lang} />
       </div>
 
       <div class="showcase" aria-hidden="true">
@@ -269,15 +274,15 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
       </div>
     </section>
 
-    <section class="actions scene" data-scene="view" style="--p:.5">
+    <section class="actions scene" id="actions" data-scene="view" style="--p:.5">
       <div class="wrap count-line">
-        <span class="count" data-count={all.length}>{all.length}</span>
-        <span class="count-label">{t.actions.label}</span>
+        <span class="count" data-count={all.length} aria-hidden="true">{all.length}</span>
+        <span class="count-label"><span class="sr-only">{all.length} </span>{t.actions.label}</span>
       </div>
       <div class="rows" aria-label={t.actions.label}>
         {rows.map((row, i) => (
           <ul class="row-keys" style={`--dir:${i % 2 ? -1 : 1}`}>
-            {row.map((k) => <li class={k.sig ? "key sig k-md" : "key sec k-md"}>{k.label}</li>)}
+            {row.map((k) => <li><a class={k.sig ? "key sig k-md" : "key sec k-md"} href={k.href}>{k.label}</a></li>)}
           </ul>
         ))}
       </div>
@@ -317,6 +322,21 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
       </div>
     </section>
 
+    <section class="faq-sec">
+      <div class="wrap faq-in">
+        <h2 class="sec-h">{t.faq.title}</h2>
+        <div class="faq">
+          {t.faq.items.map(([q, a]) => (
+            <details>
+              <summary>{q}<Icon name="chevron-down" size={18} class="chev" /></summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+        <a class="key sec k-md faq-more" href={helpPath(lang)}>{t.help.title}<Icon name="arrow-right" size={16} /></a>
+      </div>
+    </section>
+
     <section class="cta scene" data-scene="view" style="--p:.6">
       <div class="wrap cta-in">
         <img class="cta-icon" src="/apple-touch-icon.png" alt="" width="128" height="128" />
@@ -331,48 +351,16 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
             {t.hero.github}
           </a>
         </div>
-        {release.version && <p class="cta-note">{[`${t.cta.version} ${release.version}`, t.hero.chips[3], t.cta.appLang].filter(Boolean).join(" · ")}</p>}
+        <InstallGuide lang={lang} />
+        {release.version && <p class="cta-note">{`${t.cta.version} ${release.version} · ${t.hero.chips[3]}`}</p>}
       </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <div class="legal">
-      <span>{t.footer.license}</span>
-      <span>{t.footer.trademarks}</span>
-    </div>
-    <nav aria-label="Footer">
-      <a href={repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href={t.footer.newsUrl} target="_blank" rel="noopener noreferrer">{t.footer.news}</a>
-      <a href={`${repoUrl}/issues/new/choose`} target="_blank" rel="noopener noreferrer">{t.footer.issue}</a>
-      {langs.map((l) => (
-        <a href={path[l]} hreflang={htmlLang[l]} lang={htmlLang[l]} data-lang={l} aria-current={l === lang ? "page" : undefined}>{langName[l]}</a>
-      ))}
-    </nav>
-  </footer>
+  <SiteFooter lang={lang} />
 </Base>
 
 <script>
-  // A language picked by hand wins over the browser's language on the next visit to "/".
-  document.addEventListener("click", (e) => {
-    const link = (e.target as Element).closest<HTMLAnchorElement>("a[data-lang]");
-    if (link)
-      try {
-        localStorage.setItem("lang", link.dataset.lang ?? "");
-      } catch {}
-  });
-
-  const menu = document.querySelector<HTMLDetailsElement>(".lang-menu");
-  document.addEventListener("click", (e) => {
-    if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu?.open) {
-      menu.open = false;
-      menu.querySelector("summary")?.focus();
-    }
-  });
-
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const scenes = [...document.querySelectorAll<HTMLElement>("[data-scene]")];
@@ -390,7 +378,8 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
       const p =
         kind === "sticky" ? -box.top / Math.max(1, box.height - vh) : kind === "out" ? -box.top / box.height : (vh - box.top) / (vh + box.height);
       el.style.setProperty("--p", clamp(p).toFixed(4));
-      if (counter && el.contains(counter)) {
+      // Counts up only once the section is on screen; until then the number stays the real one from the HTML.
+      if (counter && el.contains(counter) && box.top < vh) {
         counter.textContent = String(Math.round(Number(counter.dataset.count) * clamp((p - 0.05) / 0.35)));
       }
     }

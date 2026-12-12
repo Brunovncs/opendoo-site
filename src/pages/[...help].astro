@@ -1,0 +1,168 @@
+---
+import type { GetStaticPaths } from "astro";
+import Icon from "../components/Icon.astro";
+import InstallGuide from "../components/InstallGuide.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { actionPath, helpPath, htmlLang, langs, path, texts, type Lang } from "../i18n";
+import Base from "../layouts/Base.astro";
+import { actionsIn } from "../lib/actions";
+import { helpAlternates, helpIn, type HelpPage } from "../lib/help";
+import { latestRelease } from "../lib/release";
+import { abs, author, ID, ld } from "../lib/seo";
+
+// The help center: an index per language and one page per question (src/data/help/).
+export const getStaticPaths = (() =>
+  langs.flatMap((lang) => [
+    { params: { help: helpPath(lang).slice(1, -1) }, props: { lang, page: null } },
+    ...helpIn(lang).map((page) => ({ params: { help: helpPath(lang, page.slug).slice(1, -1) }, props: { lang, page } })),
+  ])) satisfies GetStaticPaths;
+
+interface Props {
+  lang: Lang;
+  page: HelpPage | null;
+}
+
+const { lang, page } = Astro.props;
+const t = texts[lang];
+const h = t.help;
+const release = await latestRelease();
+const actions = new Map(actionsIn(lang).map((a) => [a.id, a]));
+const questions = helpIn(lang);
+const bySlug = new Map(questions.map((q) => [q.slug, q]));
+const windows = "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z";
+const indexUrl = abs(helpPath(lang));
+const home = { "@type": "ListItem", position: 1, name: "OpenDoo", item: abs(path[lang]) };
+
+// The index groups the questions by the category of the action that answers them; the ones about OpenDoo itself come first.
+const groups = [...Map.groupBy(questions, (q) => (q.actions[0] ? (actions.get(q.actions[0])?.categoryName ?? h.about) : h.about))];
+
+const alternates = helpAlternates(page?.slug);
+const date = page && new Intl.DateTimeFormat(htmlLang[lang], { dateStyle: "long", timeZone: "UTC" }).format(new Date(page.updated));
+const used = page ? page.actions.flatMap((id) => actions.get(id) ?? []) : [];
+
+const graph = page
+  ? {
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": abs(helpPath(lang, page.slug)),
+          url: abs(helpPath(lang, page.slug)),
+          headline: page.title,
+          description: page.description,
+          inLanguage: htmlLang[lang],
+          dateModified: page.updated,
+          isPartOf: { "@id": ID.website },
+          about: { "@id": ID.app },
+          author: { "@id": ID.author },
+          breadcrumb: { "@id": `${abs(helpPath(lang, page.slug))}#breadcrumb` },
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${abs(helpPath(lang, page.slug))}#breadcrumb`,
+          itemListElement: [home, { "@type": "ListItem", position: 2, name: h.crumb, item: indexUrl }, { "@type": "ListItem", position: 3, name: page.title, item: abs(helpPath(lang, page.slug)) }],
+        },
+        { "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: page.title, acceptedAnswer: { "@type": "Answer", text: page.answer } }] },
+        author,
+      ],
+    }
+  : {
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": indexUrl,
+          url: indexUrl,
+          name: h.title,
+          description: h.description,
+          inLanguage: htmlLang[lang],
+          isPartOf: { "@id": ID.website },
+          about: { "@id": ID.app },
+          breadcrumb: { "@id": `${indexUrl}#breadcrumb` },
+          hasPart: questions.map((q) => ({ "@type": "TechArticle", "@id": abs(helpPath(lang, q.slug)), headline: q.title, url: abs(helpPath(lang, q.slug)) })),
+        },
+        { "@type": "BreadcrumbList", "@id": `${indexUrl}#breadcrumb`, itemListElement: [home, { "@type": "ListItem", position: 2, name: h.crumb, item: indexUrl }] },
+      ],
+    };
+---
+
+<Base lang={lang} title={page ? page.metaTitle : h.metaTitle} description={page ? page.description : h.description} alternates={alternates}>
+  <script type="application/ld+json" set:html={ld(graph)} />
+  <SiteHeader lang={lang} download={release.download} alternates={alternates} solid />
+  {
+    page ? (
+      <main class="wrap page help">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a href={helpPath(lang)}><Icon name="arrow-left" size={16} />{h.crumb}</a>
+        </nav>
+        <div class="page-title">
+          <h1>{page.title}</h1>
+          <p class="lead">{page.answer}</p>
+        </div>
+        <div class="help-act">
+          <a class="key sig k-md" href={release.download}>
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={windows}></path></svg>
+            {t.hero.download}
+          </a>
+          {used[0] && <a class="key sec k-md" href={actionPath(lang, used[0].id)}>{h.seeAction}</a>}
+        </div>
+        <section class="page-text" aria-labelledby="steps">
+          <h2 id="steps">{h.steps}</h2>
+          <ol class="help-steps">{page.steps.map((step) => <li>{step}</li>)}</ol>
+          <p class="page-note">{h.stepsNote}</p>
+        </section>
+        {page.sections.map((section, i) => (
+          <section class="page-text" aria-labelledby={`s${i}`}>
+            <h2 id={`s${i}`}>{section.heading}</h2>
+            {section.body.map((p) => <p>{p}</p>)}
+            {section.list && <ul class="help-list">{section.list.map((li) => <li>{li}</li>)}</ul>}
+          </section>
+        ))}
+        {used.length > 0 && (
+          <section class="page-more" aria-labelledby="used">
+            <h2 id="used">{h.seeAction}</h2>
+            <ul>{used.map((a) => <li><a class="key sec k-md" href={actionPath(lang, a.id)}>{a.name}</a></li>)}</ul>
+          </section>
+        )}
+        <div class="page-cta">
+          <div><strong>{t.page.ctaTitle}</strong><span>{t.page.ctaSub}</span></div>
+          <a class="key sig k-md" href={release.download}>
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={windows}></path></svg>
+            {t.hero.download}
+          </a>
+          <InstallGuide lang={lang} />
+        </div>
+        <section class="page-more" aria-labelledby="related">
+          <h2 id="related">{h.related}</h2>
+          <ul class="help-related">
+            {page.related.flatMap((slug) => bySlug.get(slug) ?? []).map((q) => <li><a href={helpPath(lang, q.slug)}>{q.title}</a></li>)}
+          </ul>
+        </section>
+        <p class="page-note">{h.updated} <time datetime={page.updated}>{date}</time></p>
+      </main>
+    ) : (
+      <main class="wrap page help">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a href={path[lang]}><Icon name="arrow-left" size={16} />OpenDoo</a>
+        </nav>
+        <div class="page-title">
+          <h1>{h.title}</h1>
+          <p class="lead">{h.lead}</p>
+        </div>
+        {groups.map(([name, items], i) => (
+          <section class="page-text" aria-labelledby={`g${i}`}>
+            <h2 id={`g${i}`}>{name}</h2>
+            <ul class="help-index">
+              {items.map((q) => (
+                <li>
+                  <a href={helpPath(lang, q.slug)}>{q.title}</a>
+                  <span>{q.description}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </main>
+    )
+  }
+  <SiteFooter lang={lang} alternates={alternates} />
+</Base>

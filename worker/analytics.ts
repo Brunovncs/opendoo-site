@@ -1,3 +1,4 @@
+import { isOwnHost } from "./hosts";
 import { clientIp, DAY, randomHex, sha256 } from "./util";
 
 /**
@@ -91,13 +92,13 @@ function classify(value: string | null) {
   return SOURCES.find(([re]) => re.test(v))?.[1] ?? null;
 }
 
-/** "android-app://com.reddit.frontpage/" and "https://www.google.com/" both end up as a host; the site itself is not a referrer. */
+/** "android-app://com.reddit.frontpage/" and "https://www.google.com/" both end up as a host; the site itself, on any of its addresses, is not a referrer. */
 export function refHost(referrer: string | null, site: string | null) {
   if (!referrer) return null;
   try {
     const url = new URL(referrer);
     const host = url.hostname.replace(/^www\./, "").toLowerCase();
-    if (!host || url.host === site || host === "localhost") return null;
+    if (!host || url.host === site || isOwnHost(url.host) || host === "localhost") return null;
     return host.slice(0, 100);
   } catch {
     return null;
