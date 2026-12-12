@@ -6,7 +6,6 @@ import { actionsIn } from "../lib/actions";
 import { brandLines } from "../lib/icons";
 import { latestRelease } from "../lib/release";
 import Icon from "./Icon.astro";
-import InstallGuide from "./InstallGuide.astro";
 import SiteFooter from "./SiteFooter.astro";
 import SiteHeader from "./SiteHeader.astro";
 
@@ -127,7 +126,6 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
             <li><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={check}></path></svg>{c}</li>
           ))}
         </ul>
-        <InstallGuide lang={lang} />
       </div>
 
       <div class="showcase" aria-hidden="true">
@@ -351,7 +349,6 @@ const r = (a: number, b: number) => `--s:${a};--e:${b}`;
             {t.hero.github}
           </a>
         </div>
-        <InstallGuide lang={lang} />
         {release.version && <p class="cta-note">{`${t.cta.version} ${release.version} · ${t.hero.chips[3]}`}</p>}
       </div>
     </section>

@@ -1,5 +1,6 @@
 ---
 import { helpPath, htmlLang, langName, langs, path, repoUrl, texts, type Lang } from "../i18n";
+import DownloadDialog from "./DownloadDialog.astro";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -42,6 +43,7 @@ const t = texts[lang];
     </nav>
   </div>
 </header>
+<DownloadDialog lang={lang} download={download} />
 
 <script>
   // A language picked by hand wins over the browser's language on the next visit to "/".

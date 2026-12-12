@@ -4,7 +4,6 @@ import Base from "../layouts/Base.astro";
 import { actionsIn } from "../lib/actions";
 import { latestRelease } from "../lib/release";
 import Icon from "./Icon.astro";
-import InstallGuide from "./InstallGuide.astro";
 import SiteFooter from "./SiteFooter.astro";
 import SiteHeader from "./SiteHeader.astro";
 
@@ -54,7 +53,6 @@ const windows = "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 1
         <button class="key sec k-md" type="button" data-copy>{c.copy}</button>
       </li>
     </ol>
-    <InstallGuide lang={lang} />
     <p class="page-note">{c.note}</p>
   </main>
   <SiteFooter lang={lang} alternates={alternates} />

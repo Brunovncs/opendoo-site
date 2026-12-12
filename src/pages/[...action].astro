@@ -1,7 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
 import Icon from "../components/Icon.astro";
-import InstallGuide from "../components/InstallGuide.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { actionPath, helpPath, htmlLang, langs, path, texts, type Lang } from "../i18n";
@@ -99,7 +98,6 @@ const windows = "M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 1
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={windows}></path></svg>
         {t.hero.download}
       </a>
-      <InstallGuide lang={lang} />
     </div>
     {others.length > 0 && (
       <section class="page-more" aria-labelledby="more">
