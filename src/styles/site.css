@@ -308,43 +308,6 @@ footer a[aria-current="page"] { color: var(--fg); }
 .faq details[open] .chev { rotate: 180deg; }
 .num { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 8px; background: rgba(255,234,167,.12); color: var(--sig); font: 600 13px var(--display); }
 
-/* After a download click: what Windows will show, and why it's fine */
-.dl { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 28px; border: 1px solid oklch(33% 0 0); border-radius: 24px; background: oklch(20% 0 0); color: var(--fg); box-shadow: 0 30px 80px rgba(0,0,0,.5); font-size: 14px; text-align: left; }
-.dl[open] { display: flex; flex-direction: column; gap: 20px; animation: dl-in .2s ease-out; }
-.dl::backdrop { background: rgba(0,0,0,.62); }
-@keyframes dl-in { from { opacity: 0; translate: 0 8px; } }
-@media (prefers-reduced-motion: reduce) { .dl[open] { animation: none; } }
-.dl-head { display: flex; gap: 14px; align-items: flex-start; }
-.dl-ok { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 14px; background: rgba(127,224,182,.14); color: var(--ok); }
-.dl h2 { margin: 0 0 6px; font: 500 22px/1.2 var(--display); letter-spacing: -.02em; }
-.dl-head p { margin: 0; color: var(--muted); line-height: 1.55; }
-.dl-file { padding: 1px 7px; border-radius: 7px; background: oklch(27% 0 0); color: var(--fg); font: 500 12.5px ui-monospace, monospace; overflow-wrap: anywhere; }
-.dl-steps { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; list-style: none; }
-.dl-steps li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; }
-.dl-steps b { font-weight: 500; }
-.dl-steps p { margin: 4px 0 0; color: #a8a8a8; font-size: 13px; line-height: 1.55; }
-.win { display: flex; flex-direction: column; margin-top: 10px; overflow: hidden; border: 1px solid oklch(34% 0 0); border-radius: 10px; font: 12px "Segoe UI", var(--cjk); }
-.win-bar { display: flex; gap: 6px; }
-.ss { gap: 6px; padding: 12px 14px; background: #1f5fae; color: #fff; }
-.ss-title { font-size: 15px; }
-.ss-body { opacity: .85; }
-.ss-more { align-self: flex-start; text-decoration: underline; border-radius: 2px; outline: 2px solid var(--sig); outline-offset: 3px; }
-.ss .win-bar { justify-content: flex-end; margin-top: 6px; }
-.ss .win-btn { padding: 4px 10px; border: 1px solid #fff; }
-.win .hi, .win .yes { outline: 2px solid var(--sig); outline-offset: 2px; }
-.uac { background: #202020; color: #eee; }
-.uac-top { padding: 10px 14px; background: #2b2b2b; font-size: 13px; }
-.uac-mid { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; color: #cfcfcf; }
-.uac-ask { color: #fff; font-size: 13px; }
-.uac .win-bar { padding: 8px 14px 12px; }
-.uac .win-btn { flex: 1; padding: 5px 0; border-radius: 4px; background: #3a3a3a; text-align: center; }
-.uac .yes { background: #4c8bf5; color: #fff; }
-.dl-trust { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 16px 0 0; border-top: 1px solid oklch(29% 0 0); list-style: none; color: #c9c9c9; font-size: 13px; }
-.dl-trust li { display: flex; gap: 10px; align-items: center; }
-.dl-trust .i { color: var(--sig); }
-.dl-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-.dl-foot a { color: var(--sig); font-size: 13px; }
-
 /* Frequently asked questions */
 .faq-sec { padding: 120px 0 0; }
 .faq-in { display: flex; flex-direction: column; gap: 32px; max-width: 860px; }
